@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terminus: your coding agents, working from the same history</title>
-<meta name="description" content="A Mac app for Claude Code, Codex, Gemini and local models. They share one conversation and one project memory, and teammates join from their own computers with their own subscriptions, so whoever picks up the work knows what happened and why.">
+<meta name="description" content="A Mac app for Claude Code, Codex, Google Antigravity and local models. They share one conversation and one project memory, and teammates join from their own computers with their own subscriptions, so whoever picks up the work knows what happened and why.">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +134,7 @@ header .btn { margin-left: auto; }
 .send { width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; color: var(--bg); font-size: 14px; font-weight: 700; flex: none; }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; height: 600px; }
-  .side, .main-top .path, .bar .chip:nth-child(3) { display: none; }
+  .side, .main-top .path { display: none; }
   .feed { padding: 18px 16px 0; }
   .composer { margin: 10px 12px 12px; }
   .slash { width: min(340px, calc(100% - 20px)); }
@@ -217,7 +217,7 @@ h2 span { color: var(--text-3); }
 .step::before { counter-increment: s; content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--text); }
 .step strong { color: var(--text); font-weight: 500; }
 .card > p.big, .big { margin-top: 0; color: var(--text); font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
-.big small { font-size: 13px; color: var(--text-3); font-weight: 400; letter-spacing: 0; margin-left: 8px; font-family: var(--mono); }
+.big small { font-size: 13px; color: var(--text-3); font-weight: 400; letter-spacing: 0; font-family: var(--mono); }
 .card .big + h3 { margin-top: 14px; }
 
 /* Several agents */
@@ -306,7 +306,7 @@ body.im-open { overflow: hidden; }
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="icon.png" alt="">Terminus</a>
+    <a class="brand" href="./"><img src="icon.png" alt="">Terminus</a>
     <nav>
       <a href="#context">Context</a>
       <a href="#team">Teams</a>
@@ -314,7 +314,7 @@ body.im-open { overflow: hidden; }
       <a href="#control">Control</a>
       <a href="#plans">Your plans</a>
     </nav>
-    <a class="btn btn-sm" href="#request" data-invite>Request an invite</a>
+    <a class="btn btn-sm" href="#beta" data-invite>Request an invite</a>
   </div>
 </header>
 
@@ -322,10 +322,10 @@ body.im-open { overflow: hidden; }
   <div class="hero">
     <div class="wrap">
       <span class="eyebrow"><b></b>Invite-only beta for macOS</span>
-      <h1>Every coding agent. <span>One shared history.</span></h1>
-      <p class="lede">Claude Code, Codex, Gemini and local models work in one conversation with one project memory. Your teammates join from their own Macs, on their own plans. Whoever picks up the work knows what happened, and why.</p>
+      <h1>45+ coding agents. <span>One shared history.</span></h1>
+      <p class="lede">Claude Code, Codex, Google Antigravity and local models work in one conversation with one project memory. Your teammates join from their own Macs, on their own plans. Whoever picks up the work knows what happened, and why.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#request" data-invite>Request an invite</a>
+        <a class="btn btn-primary" href="#beta" data-invite>Request an invite</a>
         <a class="btn" href="#context">See how it works</a>
       </div>
       <p class="fine">macOS 13 or later · Apple Silicon</p>
@@ -334,39 +334,39 @@ body.im-open { overflow: hidden; }
     <div class="shot" aria-label="The Terminus app">
       <div class="app">
         <aside class="side">
-          <div class="side-top"><span class="lights"><i></i><i></i><i></i></span><span class="new">+ New</span></div>
+          <div class="side-top"><span class="lights"><i></i><i></i><i></i></span> <span class="new">+ New</span></div>
           <div class="group">billing-service</div>
-          <div class="th on"><span class="dots"><i class="c"></i><i class="b"></i></span><span class="t">Billing webhook retries</span></div>
-          <div class="th"><span class="dots"><i class="m"></i><i class="g"></i></span><span class="t">Checkout redesign</span><em class="tag">Shared</em></div>
-          <div class="th"><span class="dots"><i class="c"></i><i class="g"></i><i class="b"></i></span><span class="t">CSV export</span><em class="tag">swarm</em></div>
-          <div class="th"><span class="dots"><i class="g"></i></span><span class="t">Flaky retry test</span></div>
+          <div class="th on"><span class="dots"><i class="c"></i><i class="b"></i></span> <span class="t">Billing webhook retries</span></div>
+          <div class="th"><span class="dots"><i class="m"></i><i class="g"></i></span> <span class="t">Checkout redesign</span> <em class="tag">Shared</em></div>
+          <div class="th"><span class="dots"><i class="c"></i><i class="g"></i><i class="b"></i></span> <span class="t">CSV export</span> <em class="tag">swarm</em></div>
+          <div class="th"><span class="dots"><i class="g"></i></span> <span class="t">Flaky retry test</span></div>
           <div class="group">web-app</div>
-          <div class="th"><span class="dots"><i class="c"></i></span><span class="t">Dark mode tokens</span></div>
-          <div class="th"><span class="dots"><i class="y"></i></span><span class="t">Onboarding copy</span></div>
+          <div class="th"><span class="dots"><i class="c"></i></span> <span class="t">Dark mode tokens</span></div>
+          <div class="th"><span class="dots"><i class="y"></i></span> <span class="t">Onboarding copy</span></div>
           <div class="side-foot">
-            <div><i class="dot c"></i>Claude<span class="ok">Max</span></div>
-            <div><i class="dot b"></i>Gemini<span class="ok">AI Pro</span></div>
-            <div><i class="dot g"></i>Codex<span class="ok">ChatGPT</span></div>
-            <div><i class="dot y"></i>Local<span class="ok">Ollama</span></div>
+            <div><i class="dot c"></i>Claude <span class="ok">Max</span></div>
+            <div><i class="dot b"></i>Antigravity <span class="ok">AI Pro</span></div>
+            <div><i class="dot g"></i>Codex <span class="ok">ChatGPT</span></div>
+            <div><i class="dot y"></i>Local <span class="ok">Ollama</span></div>
           </div>
         </aside>
         <div class="main">
           <div class="main-top">
-            <strong>Billing webhook retries</strong><span class="path">~/code/billing-service</span>
-            <span class="people"><span class="avs"><span class="av m">M</span><span class="av" style="background:#a8c4ff">S</span></span><span class="chip live">Shared · 2 here</span></span>
+            <strong>Billing webhook retries</strong> <span class="path">~/code/billing-service</span>
+            <span class="people"><span class="avs"><span class="av m">M</span> <span class="av" style="background:#a8c4ff">S</span></span> <span class="chip live">Shared · 2 here</span></span>
           </div>
           <div class="feed">
             <div class="you">Add retries with backoff to the billing webhook. Keep amounts in integer cents; the processor rejects floats.</div>
             <div>
-              <div class="agent-row"><i class="dot c"></i><strong>Claude</strong>Opus 5.5</div>
+              <div class="agent-row"><i class="dot c"></i><strong>Claude</strong> Opus 5.5</div>
               <div class="reply">Added exponential backoff: five attempts, capped at 30 seconds. Amounts stay in cents end to end.</div>
-              <div class="tools"><span>Read 4 files</span><span class="add">+48 webhook.ts</span><span class="add">+31 retry.ts</span><span>Ran npm test</span></div>
+              <div class="tools"><span>Read 4 files</span> <span class="add">+48 webhook.ts</span> <span class="add">+31 retry.ts</span> <span>Ran npm test</span></div>
             </div>
-            <div class="notice"><b>Limit reached.</b><span>Claude hit its plan's limit. Gemini is continuing with the whole conversation.</span></div>
+            <div class="notice"><b>Limit reached.</b> <span>Claude hit its plan's limit. Antigravity is continuing with the whole conversation.</span></div>
             <div>
-              <div class="agent-row"><i class="dot b"></i><strong>Gemini</strong>picked up from Claude's last turn</div>
+              <div class="agent-row"><i class="dot b"></i><strong>Antigravity</strong> picked up from Claude's last turn</div>
               <div class="reply">Two retry tests were flaky because of random jitter. Seeded it in the tests; all 14 pass.</div>
-              <div class="footer-line"><span>Committed <code>a1c9e42</code> Retry the billing webhook with backoff</span><span class="sp"></span><span class="mini">Review</span><span class="mini">↺ Rewind</span></div>
+              <div class="footer-line"><span>Committed <code>a1c9e42</code> Retry the billing webhook with backoff</span> <span class="sp"></span> <span class="mini">Review</span> <span class="mini">↺ Rewind</span></div>
             </div>
           </div>
           <div class="composer">
@@ -376,7 +376,7 @@ body.im-open { overflow: hidden; }
               <div><code>/review</code>A second agent checks the last change</div>
             </div>
             <div class="typed">/swarm add CSV export with tests</div>
-            <div class="bar"><span class="chip">Claude Opus 5.5 ▾</span><span class="chip">⚡ God mode</span><span class="chip">Share</span><span class="sp"></span><span class="send">↑</span></div>
+            <div class="bar"><span class="chip">Claude Opus 5.5 ▾</span> <span class="chip">⚡ God mode</span> <span class="sp"></span> <span class="send">↑</span></div>
           </div>
         </div>
       </div>
@@ -386,7 +386,7 @@ body.im-open { overflow: hidden; }
   <div class="agents-strip">
     <div class="wrap">
       <p>Works with the agents you already pay for</p>
-      <span>Claude Code</span><span>Codex</span><span>Antigravity</span><span>Gemini CLI</span><span>GitHub Copilot</span><span>Cursor</span><span>OpenCode</span><span>Qwen Code</span><span>Goose</span><span>Ollama</span><span class="more">and 35 more</span>
+      <span>Claude Code</span> <span>Codex</span> <span>Antigravity</span> <span>Gemini CLI</span> <span>GitHub Copilot</span> <span>Cursor</span> <span>OpenCode</span> <span>Qwen Code</span> <span>Goose</span> <span>Ollama</span> <span class="more">and 35 more</span>
     </div>
   </div>
 
@@ -400,7 +400,7 @@ body.im-open { overflow: hidden; }
           <h3>Why is this line like this?</h3>
           <p>Point at any line and open the conversation that wrote it. Terminus follows git blame to the turn that made the commit, or matches the line against what each turn added.</p>
           <div class="ui pane">
-            <div class="pane-top"><b>src/charge.ts</b><span class="r">⌥⌘Y</span></div>
+            <div class="pane-top"><b>src/charge.ts</b> <span class="r">⌥⌘Y</span></div>
             <div class="code">
               <div><i>12</i><span class="k">export async function</span> <span class="f">charge</span>(order: Order) {</div>
               <div class="hl"><i>13</i>  <span class="k">const</span> amount = order.totalCents;</div>
@@ -418,25 +418,25 @@ body.im-open { overflow: hidden; }
           <h3>Every agent catches up</h3>
           <p>An agent joining a thread is told what happened since it last spoke, whoever did it: another agent, or a teammate on another Mac.</p>
           <div class="ui catch">
-            <div class="row"><i class="dot b"></i><span style="color:var(--text)">Gemini joined</span><span class="fine" style="margin-left:auto">caught up on 6 turns</span></div>
-            <div class="meter"><span class="c" style="width:45%"></span><span class="m" style="width:30%"></span><span class="g" style="width:25%"></span></div>
-            <div class="who"><span><i class="dot c"></i>Claude</span><span><i class="dot m"></i>Maya</span><span><i class="dot g"></i>Codex</span></div>
+            <div class="row"><i class="dot b"></i><span style="color:var(--text)">Antigravity joined</span> <span class="fine" style="margin-left:auto">caught up on 6 turns</span></div>
+            <div class="meter"><span class="c" style="width:45%"></span> <span class="m" style="width:30%"></span> <span class="g" style="width:25%"></span></div>
+            <div class="who"><span><i class="dot c"></i>Claude</span> <span><i class="dot m"></i>Maya</span> <span><i class="dot g"></i>Codex</span></div>
           </div>
         </div>
         <div class="card s3">
           <h3>Decisions outlive the chat</h3>
           <p>After each turn, the lasting parts are saved as notes every agent reads, including approaches that failed, so nobody tries them again.</p>
           <div class="ui list">
-            <div class="li"><code>money-in-cents</code><span>Amounts stay integer cents; the processor rejects floats.</span><span class="n">turn 1</span></div>
-            <div class="li"><code>no-redis-locks</code><span>Tried Redis locks for retries; dropped, deadlocked under load.</span><span class="n">turn 7</span></div>
+            <div class="li"><code>money-in-cents</code> <span>Amounts stay integer cents; the processor rejects floats.</span> <span class="n">turn 1</span></div>
+            <div class="li"><code>no-redis-locks</code> <span>Tried Redis locks for retries; dropped, deadlocked under load.</span> <span class="n">turn 7</span></div>
           </div>
         </div>
         <div class="card s3">
           <h3>Agents check before they change things</h3>
           <p>Mention a file and the agent gets its history. Agents can ask about any line themselves before undoing something done on purpose.</p>
           <div class="ui list">
-            <div class="li"><code>@charge.ts</code><span>3 earlier conversations, 1 decision attached</span><span class="n">auto</span></div>
-            <div class="li"><code>line_why</code><span>Asked why line 13 uses cents before editing it</span><span class="n">tool</span></div>
+            <div class="li"><code>@charge.ts</code> <span>3 earlier conversations, 1 decision attached</span> <span class="n">auto</span></div>
+            <div class="li"><code>line_why</code> <span>Asked why line 13 uses cents before editing it</span> <span class="n">tool</span></div>
           </div>
         </div>
       </div>
@@ -464,33 +464,33 @@ body.im-open { overflow: hidden; }
           <h3>Work in the same thread, live</h3>
           <p>Everyone sees every turn as it happens. Teammates' turns carry their name, and nobody approves anyone else's permissions.</p>
           <div class="ui pane share-ui">
-            <div class="pane-top"><b>Checkout redesign</b><span class="r chip live">Shared</span></div>
-            <div class="msg"><div class="agent-row"><i class="dot m"></i><strong>Maya's Claude</strong><span class="plan">on Maya's Max plan</span></div><div class="reply">Moved the address form into its own component and kept the old validation rules.</div></div>
+            <div class="pane-top"><b>Checkout redesign</b> <span class="r chip live">Shared</span></div>
+            <div class="msg"><div class="agent-row"><i class="dot m"></i><strong>Maya's Claude</strong> <span class="plan">on Maya's Max plan</span></div><div class="reply">Moved the address form into its own component and kept the old validation rules.</div></div>
             <div class="msg"><div class="agent-row"><strong>Sam</strong></div><div class="reply">Use Maya's new form on the gift card page too.</div></div>
-            <div class="msg"><div class="agent-row"><i class="dot g"></i><strong>Sam's Codex</strong><span class="plan">on Sam's ChatGPT plan · working</span></div><div class="reply">Using AddressForm from Maya's change. Wiring it into GiftCard.tsx…</div></div>
-            <div class="presence"><span><i class="pd"></i>Maya</span><span><i class="pd work"></i>Sam · agent working</span><span><i class="pd idle"></i>Priya · offline</span></div>
+            <div class="msg"><div class="agent-row"><i class="dot g"></i><strong>Sam's Codex</strong> <span class="plan">on Sam's ChatGPT plan · working</span></div><div class="reply">Using AddressForm from Maya's change. Wiring it into GiftCard.tsx…</div></div>
+            <div class="presence"><span><i class="pd"></i>Maya</span> <span><i class="pd work"></i>Sam · agent working</span> <span><i class="pd idle"></i>Priya · offline</span></div>
           </div>
         </div>
         <div class="card s2">
           <h3>Three steps</h3>
           <div class="ui steps">
-            <div class="step"><span><strong>Share</strong> next to the message box makes a private invite.</span></div>
+            <div class="step"><span><strong>Share</strong> in the toolbar makes a private invite.</span></div>
             <div class="step"><span><strong>Send it</strong> however you like: Slack, email, a message.</span></div>
             <div class="step"><span><strong>They join</strong> on their Mac, pick their copy of the project, and they're in.</span></div>
           </div>
         </div>
         <div class="card s2">
-          <p class="big">Own plan<small>per person</small></p>
+          <p class="big">Own plan <small>per person</small></p>
           <h3>Nobody shares a bill</h3>
           <p>Your messages run on the agents signed in on your Mac and count against your plan, never a teammate's. No shared logins or keys.</p>
         </div>
         <div class="card s2">
-          <p class="big">P2P<small>encrypted</small></p>
+          <p class="big">P2P <small>encrypted</small></p>
           <h3>Straight between computers</h3>
           <p>No Terminus server, no account. Across offices and home networks, or between your own desk and laptop.</p>
         </div>
         <div class="card s2">
-          <p class="big">~2s<small>to catch up</small></p>
+          <p class="big">~2s <small>to catch up</small></p>
           <h3>Back after time away</h3>
           <p>Open your laptop and Terminus fills in what you missed, with a short "Since you left" summary.</p>
         </div>
@@ -507,12 +507,12 @@ body.im-open { overflow: hidden; }
           <h3>Slash commands</h3>
           <p>Type / in the message box.</p>
           <div class="ui cmds">
-            <div class="cmd"><code>/swarm</code><p>Split the task, work at once, verify, fix.</p></div>
-            <div class="cmd"><code>/compare</code><p>Every agent answers, side by side.</p></div>
-            <div class="cmd"><code>/discuss</code><p>They take turns; the last sums up.</p></div>
-            <div class="cmd"><code>/review</code><p>A second agent checks the last change.</p></div>
-            <div class="cmd"><code>/recap</code><p>Where the thread stands, in a few lines.</p></div>
-            <div class="cmd"><code>/god</code><p>Work without asking, within limits.</p></div>
+            <div class="cmd"><code>/swarm</code> <p>Split the task, work at once, verify, fix.</p></div>
+            <div class="cmd"><code>/compare</code> <p>Every agent answers, side by side.</p></div>
+            <div class="cmd"><code>/discuss</code> <p>They take turns; the last sums up.</p></div>
+            <div class="cmd"><code>/review</code> <p>A second agent checks the last change.</p></div>
+            <div class="cmd"><code>/recap</code> <p>Where the thread stands, in a few lines.</p></div>
+            <div class="cmd"><code>/god</code> <p>Work without asking, within limits.</p></div>
           </div>
         </div>
         <div class="card s3">
@@ -520,10 +520,10 @@ body.im-open { overflow: hidden; }
           <p>An agent that wrote none of the code reads every change and runs the tests. If it finds problems, the author fixes them.</p>
           <div class="ui swarm">
             <div class="lane">
-              <div><strong><i class="dot c"></i>Claude</strong>export.ts · endpoint</div>
-              <div><strong><i class="dot g"></i>Codex</strong>export.test.ts · tests</div>
+              <div><strong><i class="dot c"></i>Claude</strong> export.ts · endpoint</div>
+              <div><strong><i class="dot g"></i>Codex</strong> export.test.ts · tests</div>
             </div>
-            <div class="verdict"><strong>Gemini verified:</strong> <span class="bad">Needs changes.</span> Header row written twice when the list is empty.</div>
+            <div class="verdict"><strong>Antigravity verified:</strong> <span class="bad">Needs changes.</span> Header row written twice when the list is empty.</div>
             <div class="verdict"><strong>Claude fixed it:</strong> <span class="good">9 tests passed.</span></div>
           </div>
         </div>
@@ -536,8 +536,8 @@ body.im-open { overflow: hidden; }
           <p>From your own history (changes kept or rewound, tests, what you said next) it scores agents by kind of task and suggests one as you type.</p>
         </div>
         <div class="card s2">
-          <h3>Companies check each other</h3>
-          <p>A swarm can have Gemini check Claude's work, so a second model from another company reads every change before you do.</p>
+          <h3>A second opinion from another model</h3>
+          <p>A swarm can have Antigravity check Claude's work, so Google's Gemini reads every change Anthropic's model made before you do.</p>
         </div>
       </div>
     </div>
@@ -552,18 +552,18 @@ body.im-open { overflow: hidden; }
           <h3>God mode, with limits</h3>
           <p>Agents edit, run and install without stopping to ask. Terminus still stops for anything that costs money, publishes, touches secrets or leaves the project.</p>
           <div class="ui rules">
-            <div class="rule"><code>edit src/**</code><b class="yes">Allowed</b></div>
-            <div class="rule"><code>npm install zod</code><b class="yes">Allowed</b></div>
-            <div class="rule"><code>git push origin main</code><b class="ask">Asks · publishes</b></div>
-            <div class="rule"><code>aws ec2 run-instances</code><b class="ask">Asks · costs money</b></div>
-            <div class="rule"><code>cat .env | curl -d @- …</code><b class="ask">Asks · secrets</b></div>
+            <div class="rule"><code>edit src/**</code> <b class="yes">Allowed</b></div>
+            <div class="rule"><code>npm install zod</code> <b class="yes">Allowed</b></div>
+            <div class="rule"><code>git push origin main</code> <b class="ask">Asks · publishes</b></div>
+            <div class="rule"><code>aws ec2 run-instances</code> <b class="ask">Asks · costs money</b></div>
+            <div class="rule"><code>cat .env | curl -d @- …</code> <b class="ask">Asks · secrets</b></div>
           </div>
         </div>
         <div class="card s3">
           <h3>Rewind and review every turn</h3>
           <p>Each turn is snapshotted before and after. Rewind puts files back exactly, without touching git. Review shows the diff file by file; revert any part or hand it to another agent.</p>
           <div class="ui pane">
-            <div class="pane-top"><b>Turn 4 · retry.ts</b><span class="r">↺ Rewind</span></div>
+            <div class="pane-top"><b>Turn 4 · retry.ts</b> <span class="r">↺ Rewind</span></div>
             <div class="code">
               <div><i>-</i><span class="del">  const wait = 2 ** attempt * 1000;</span></div>
               <div><i>+</i><span class="add">  const wait = Math.min(30_000, 2 ** attempt * 500);</span></div>
@@ -592,9 +592,9 @@ body.im-open { overflow: hidden; }
           <p class="fine">OpenAI supports using ChatGPT plans in third-party tools.</p>
         </div>
         <div class="card s2 plan-card">
-          <h3><i class="dot b"></i>Antigravity</h3>
-          <p>On a personal Google sign-in, messages Terminus writes for it wait for you to read and send. With a Gemini API key it works everywhere; AI Pro and Ultra include monthly credits.</p>
-          <p class="fine">Gemini CLI is API-key only since June 2026.</p>
+          <h3><i class="dot b"></i>Google: Antigravity and Gemini CLI</h3>
+          <p>Both are Google's agents and run its Gemini models. Antigravity works with your Google AI plan; on a personal sign-in, messages Terminus writes for it wait for you to read and send. With a Gemini API key it works everywhere, and AI Pro and Ultra include monthly credits.</p>
+          <p class="fine">Gemini CLI needs a Gemini API key: Google ended personal sign-in for it in June 2026.</p>
         </div>
       </div>
       <p class="fine" style="margin-top:20px">Based on each company's published terms as of November 2026. Terminus isn't affiliated with or endorsed by Anthropic, OpenAI or Google. 19 agents are built in and 26 more come from the ACP registry; the project memory also works inside Claude Code, Codex, Cursor and VS Code.</p>
@@ -608,15 +608,15 @@ body.im-open { overflow: hidden; }
         <h2>Join the beta.</h2>
         <p class="intro">Invite-only while we open it up a few people at a time. You get a personal code and the download link; after that it updates itself.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#request" data-invite>Request an invite</a>
+          <a class="btn btn-primary" href="#beta" data-invite>Request an invite</a>
           <span class="fine">We'll email you if you're in.</span>
         </div>
       </div>
       <div class="req">
-        <div><span>macOS</span><span>13 or later: Ventura, Sonoma, Sequoia or newer</span></div>
-        <div><span>Mac</span><span>Apple Silicon, any M-series chip</span></div>
-        <div><span>An agent</span><span>Any agent above with you signed in, or Ollama for free local models</span></div>
-        <div><span>Your data</span><span>Threads and memory stay on your Mac. Chats you share go directly to your teammates, encrypted</span></div>
+        <div><span>macOS</span> <span>13 or later: Ventura, Sonoma, Sequoia or newer</span></div>
+        <div><span>Mac</span> <span>Apple Silicon, any M-series chip</span></div>
+        <div><span>An agent</span> <span>Any agent above, signed in with your own account, or Ollama for free local models</span></div>
+        <div><span>Your data</span> <span>Threads and memory stay on your Mac. Chats you share go directly to your teammates, encrypted</span></div>
       </div>
     </div>
   </div>
