@@ -382,6 +382,13 @@ header .k-btn { margin-left: auto; } header .k-btn + .btn { margin-left: 0; }
 .log li::before { content: "–"; color: var(--text-3); margin-right: 10px; }
 .log li code { font-size: 12.5px; color: var(--text); }
 @media (max-width: 640px) { .log summary { grid-template-columns: 64px 1fr 16px; } .log .d { display: none; } .log ul { padding-left: 0; } }
+.faq summary { grid-template-columns: 1fr 20px; }
+.faq details > p { margin: 0 0 20px; max-width: 46em; color: var(--text-2); font-size: 14.5px; line-height: 1.65; }
+.footer-meta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
+.footer-meta a { text-decoration: none; color: var(--text-2); }
+.footer-meta a:hover { color: var(--text); }
+.sheet .pal ul li { cursor: default; }
+@media (max-width: 640px) { .faq summary { grid-template-columns: 1fr 16px; } }
 @media (prefers-reduced-motion: reduce) {
   .hero h1 .w, .motion .hero .eyebrow, .motion .hero .lede, .motion .hero .cta, .motion .hero .fine { animation: none !important; opacity: 1 !important; transform: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -807,6 +814,29 @@ body.im-open { overflow: hidden; }
     </div>
   </section>
 
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">07 / Questions</p>
+      <h2>The short answers. <span>Ask us if yours isn't here.</span></h2>
+      <div class="log faq">
+        <details><summary><span class="t">Do I need API keys?</span><span class="x">+</span></summary>
+          <p>No. Terminus runs the agents you already have, signed in with your own plans: Claude Code with your Claude subscription, Codex with ChatGPT, Antigravity with your Google account. API keys are optional, for providers like OpenRouter, and stay in your Mac's Keychain.</p></details>
+        <details><summary><span class="t">Does my code go through a Terminus server?</span><span class="x">+</span></summary>
+          <p>No. Agents talk to their own providers exactly as they do outside Terminus. Shared chats sync directly between your teammates' Macs, encrypted, with no server in the middle. Usage counts and crash reports are off unless you turn them on, and they never include code or messages.</p></details>
+        <details><summary><span class="t">What happens when an agent hits its limit?</span><span class="x">+</span></summary>
+          <p>Pick another agent and keep going. It's told what happened so far, including the unfinished turn and the files that changed, so it carries on from where the first one stopped instead of starting over.</p></details>
+        <details><summary><span class="t">Can I undo what an agent did?</span><span class="x">+</span></summary>
+          <p>Yes. Every turn is snapshotted before and after. Rewind puts the files back exactly as they were, without touching your git history.</p></details>
+        <details><summary><span class="t">Does it work offline?</span><span class="x">+</span></summary>
+          <p>With local models, yes: Terminus runs them through Ollama on your Mac. Cloud agents need a connection, as usual.</p></details>
+        <details><summary><span class="t">What does it cost?</span><span class="x">+</span></summary>
+          <p>Nothing during the beta. You keep paying your agents' own plans, as you do today.</p></details>
+        <details><summary><span class="t">Windows or Linux?</span><span class="x">+</span></summary>
+          <p>Not yet. Terminus is a Mac app: macOS 13 or later, on Apple Silicon.</p></details>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap">
     <div class="beta" id="beta">
       <div>
@@ -832,7 +862,9 @@ body.im-open { overflow: hidden; }
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
+    <span class="footer-meta">Latest <a href="#changelog">0.1.93</a> · Dec 3</span>
     <span class="sp"></span>
+    <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <span>Not affiliated with Anthropic, OpenAI or Google.</span>
   </div>
 </footer>
@@ -1689,12 +1721,14 @@ body.im-open { overflow: hidden; }
     ['Go to', 'Control: god mode and rewind', ['G', 'O'], () => go('control')],
     ['Go to', 'Your plans', ['G', 'P'], () => go('plans')],
     ['Go to', 'Changelog', ['G', 'L'], () => go('changelog')],
+    ['Go to', 'Questions', ['G', 'Q'], () => go('faq')],
     ['Try', '/swarm add CSV export with tests', [], () => tryCmd('/swarm add CSV export with tests')],
     ['Try', '/compare why is the retry test flaky?', [], () => tryCmd('/compare why is the retry test flaky?')],
     ['Try', '/review', [], () => tryCmd('/review')],
     ['Do', 'Request an invite', ['I'], () => { document.querySelector('.beta [data-invite]')?.click(); }],
     ['Do', 'Copy the link to this page', [], () => { navigator.clipboard?.writeText(location.origin + location.pathname).then(() => toast('Link copied'), () => toast(location.origin + location.pathname)); }],
     ['Do', 'Back to the top', ['T'], () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })],
+    ['Do', 'Keyboard shortcuts', ['?'], () => openKeys()],
   ];
   const back = document.createElement('div'); back.className = 'pal-back'; back.hidden = true;
   back.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Command menu"><input type="text" placeholder="Jump to a section or try a command…" aria-label="Search" aria-controls="pal-list" autocomplete="off" spellcheck="false"><ul id="pal-list" role="listbox"></ul><div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div>';
@@ -1726,20 +1760,34 @@ body.im-open { overflow: hidden; }
   back.addEventListener('mousedown', (e) => { if (e.target === back) close(); });
   document.getElementById('pal-open')?.addEventListener('click', open);
 
+
+  // "?" shows every shortcut.
+  const keysBack = document.createElement('div'); keysBack.className = 'pal-back sheet'; keysBack.hidden = true;
+  const rows = [['⌘ K', 'Open the menu'], ['G then C', 'Context'], ['G then T', 'Teams'], ['G then S', 'Several agents'], ['G then O', 'Control'], ['G then P', 'Your plans'], ['G then L', 'Changelog'], ['G then Q', 'Questions'], ['I', 'Request an invite'], ['T', 'Back to the top'], ['?', 'This list']];
+  keysBack.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" tabindex="-1"><ul>' + rows.map(([k, l]) => `<li><span class="grp">${k.split(' ').map((x) => x === 'then' ? ' then ' : `<kbd>${x}</kbd>`).join('')}</span><span style="margin-left:56px">${l}</span></li>`).join('') + '</ul><div class="foot"><span><kbd>esc</kbd> close</span></div></div>';
+  document.body.appendChild(keysBack);
+  keysBack.querySelectorAll('.grp').forEach((g) => { g.style.width = '110px'; g.style.textTransform = 'none'; });
+  let keysFocus = null;
+  const openKeys = () => { keysFocus = document.activeElement; keysBack.hidden = false; keysBack.querySelector('.pal').focus(); };
+  const closeKeys = () => { keysBack.hidden = true; keysFocus?.focus?.({ preventScroll: true }); };
+  keysBack.addEventListener('mousedown', (e) => { if (e.target === keysBack) closeKeys(); });
+  keysBack.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeKeys(); } });
+  document.getElementById('keys-open')?.addEventListener('click', openKeys);
   // Shortcuts: ⌘K / Ctrl-K, "g" then a letter, "i" for an invite, "t" for the top.
   const typing = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
   let gAt = 0;
   addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); back.hidden ? open() : close(); return; }
-    if (!back.hidden || typing(document.activeElement) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!back.hidden || !keysBack.hidden || typing(document.activeElement) || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === 'g') { gAt = Date.now(); return; }
     if (Date.now() - gAt < 900) {
       gAt = 0;
-      const to = { c: 'context', t: 'team', s: 'several', o: 'control', p: 'plans', l: 'changelog' }[k];
+      const to = { c: 'context', t: 'team', s: 'several', o: 'control', p: 'plans', l: 'changelog', q: 'faq' }[k];
       if (to) { e.preventDefault(); go(to); }
       return;
     }
+    if (e.key === '?') { e.preventDefault(); keysBack.hidden ? openKeys() : closeKeys(); return; }
     if (k === 'i') { e.preventDefault(); document.querySelector('.beta [data-invite]')?.click(); }
     else if (k === 't') { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
   });
