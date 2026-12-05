@@ -347,7 +347,12 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .seg button:hover { color: var(--text); }
 .seg button.on { background: rgba(255, 255, 255, .12); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
 .side-seg { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 10px 8px; }
-.group { padding: 12px 14px 4px; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--text-3); font-weight: 600; }
+.group { display: flex; align-items: center; gap: 5px; width: 100%; border: 0; background: none; cursor: pointer; text-align: left; padding: 12px 12px 4px; font-size: 11.5px; letter-spacing: .02em; text-transform: none; color: var(--text-3); font-weight: 600; }
+.group:hover { color: var(--text-2); }
+.group .caret { display: inline-grid; place-items: center; width: 10px; transition: transform .15s var(--ease); }
+.group .caret.down { transform: rotate(90deg); }
+.group .gcount { margin-left: auto; font-weight: 400; opacity: 0; transition: opacity .15s var(--ease); }
+.side:hover .group .gcount { opacity: 1; }
 .th { gap: 8px; padding: 6px 8px; border-radius: 8px; color: var(--text); font-size: 12.5px; }
 .th.on { background: rgba(255, 255, 255, .08); box-shadow: none; }
 .th .st { width: 7px; height: 7px; border-radius: 50%; background: #4a4a4f; flex: none; }
@@ -363,8 +368,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .proj { font-size: 11px; color: var(--text-2); background: rgba(255, 255, 255, .06); border-radius: 999px; padding: 2px 8px; flex: none; }
 .view-seg { flex: none; }
 .people { margin-left: auto; }
-.gitpill { display: inline-flex; align-items: center; gap: 12px; height: 26px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11.5px; color: var(--text-2); flex: none; }
-.gitpill #demo-changes { color: var(--coral); }
+.hbtns { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.hb { display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 7px; font-size: 12px; color: var(--text-2); cursor: default; }
+.hb:hover { background: rgba(255, 255, 255, .06); color: var(--text); }
 .feed { padding: 18px 34px 12px; gap: 14px; }
 .you { max-width: 76%; background: var(--raise); border: 0; border-radius: 18px; padding: 10px 15px; font-size: 13.5px; }
 .catch-line { align-self: flex-end; font-size: 11.5px; color: var(--text-3); animation: rise-in .22s var(--ease); }
@@ -372,7 +378,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .agent-row strong { font-weight: 600; }
 .reply { color: var(--text); font-size: 13.5px; line-height: 1.6; max-width: 100%; }
 .reply code, .mem code { font-family: var(--mono); font-size: 12px; background: rgba(255, 255, 255, .07); border-radius: 4px; padding: 1px 5px; }
-.tools { gap: 0; margin-top: 8px; font-size: 12px; color: var(--text-3); }
+.tools { gap: 0; align-items: center; margin-top: 8px; font-size: 12px; color: var(--text-3); }
+.tg-caret { display: inline-grid; place-items: center; width: 12px; margin-right: 2px; color: var(--text-3); }
+.tg-glyph { width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 8px; flex: none; }
+.tg-glyph.run { background: var(--coral); animation: pulse 1s var(--ease) infinite; }
 .tools span { font-family: var(--sans); font-size: 12px; background: none; border: 0; padding: 0; color: var(--text-3); }
 .tools span + span::before { content: "·"; margin: 0 7px; color: var(--text-3); }
 .tools span.add { color: var(--text-3); }
@@ -403,6 +412,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .pill .pl { color: var(--text-3); }
 .pill:hover { background: rgba(255, 255, 255, .04); }
 .pill.on { border-color: rgba(255, 255, 255, .28); }
+.ibtn { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); cursor: pointer; }
+.ibtn:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
 .icon-btn { width: 30px; height: 28px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text-2); font: 12px var(--mono); cursor: pointer; }
 .icon-btn:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
 .send { width: 30px; height: 30px; background: #5a5a5f; color: var(--text); }
@@ -419,7 +430,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .editor .why-hint { padding: 8px 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--text-3); flex: none; }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
-  .gitpill, .people { display: none; }
+  .hbtns, .people { display: none; }
   .feed { padding: 16px 16px 12px; }
   .composer { margin: 6px 12px 12px; }
   #demo-think-btn { display: none; }
@@ -596,7 +607,7 @@ body.im-open { overflow: hidden; }
               <button type="button" data-view="code" role="tab" aria-selected="false">Code</button>
             </div>
             <span class="people" id="demo-people"></span>
-            <span class="gitpill" id="demo-git"><span id="demo-changes">⑂ 3 changes</span><span>Left chat</span><span aria-hidden="true">⋯</span></span>
+            <span class="hbtns" id="demo-git"><span class="hb" id="demo-changes" title="Commit, pull, push and open a pull request">⑂ main</span><span class="hb">Share</span><span class="hb" aria-hidden="true">⋯</span></span>
           </div>
           <div class="feed" id="demo-feed" aria-live="polite"></div>
           <div class="composer">
@@ -623,8 +634,11 @@ body.im-open { overflow: hidden; }
               <button class="model-btn" type="button" id="demo-agent-btn" aria-haspopup="listbox"><i class="dot c" id="demo-agent-dot"></i><span id="demo-agent-label">Claude Opus 5.5</span><span class="chev" aria-hidden="true">⌄</span></button>
               <button class="pill on" type="button" id="demo-god-btn" aria-pressed="true"><span class="pl">Mode</span><span id="demo-mode-val">God mode</span></button>
               <button class="pill" type="button" id="demo-think-btn"><span class="pl">Thinking</span><span id="demo-think-val">Default</span></button>
-              <button class="icon-btn" type="button" id="demo-slash-btn" aria-label="Commands">/</button>
+              <button class="ibtn" type="button" title="Plan first" aria-label="Plan first"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 4h7M6 8h7M6 12h7"/><circle cx="2.8" cy="4" r=".9" fill="currentColor"/><circle cx="2.8" cy="8" r=".9" fill="currentColor"/><circle cx="2.8" cy="12" r=".9" fill="currentColor"/></svg></button>
+              <button class="ibtn" type="button" title="Second opinion" aria-label="Second opinion"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="7" r="4"/><circle cx="10.5" cy="9.5" r="4"/></svg></button>
+              <button class="ibtn" type="button" id="demo-slash-btn" title="Commands and several agents at once" aria-label="Commands"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 7 8l-4.5 3.5"/><path d="M9 11.5h4.5"/><circle cx="12.5" cy="4.5" r="1.6" fill="currentColor" stroke="none"/></svg></button>
               <span class="sp"></span>
+              <button class="ibtn" type="button" title="Attach files or images" aria-label="Attach files or images"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.5 5.2 9.8a1.6 1.6 0 0 0 2.3 2.3l5.6-5.6a3 3 0 0 0-4.3-4.3L3.2 7.8a4.4 4.4 0 0 0 6.2 6.2l4.1-4.1"/></svg></button>
               <button class="send" type="button" id="demo-send" aria-label="Send message">↑</button>
             </div>
           </div>
@@ -1238,13 +1252,21 @@ Fixes #42</div>
       const rows = visible.filter((t) => t.group === g).map((t) =>
         `<button type="button" class="th ${t.id === activeThreadId ? 'on' : ''}" data-thread="${esc(t.id)}"><i class="st ${esc(t.state || '')}"></i><span class="t">${esc(t.title)}</span><em class="ag">${esc(lastAgent(t))}</em><span class="age">${esc(t.age || 'now')}</span></button>`
       ).join('');
-      return `<div class="group">${esc(g)}</div>${rows}`;
+      const n = visible.filter((t) => t.group === g).length;
+      const open = !folded.has(g);
+      return `<button type="button" class="group" data-group="${esc(g)}" aria-expanded="${open}"><span class="caret${open ? ' down' : ''}"><svg width="8" height="8" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5 3.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${esc(g)}<span class="gcount">${n}</span></button>${open ? rows : ''}`;
     }).join('') : `<div class="th-empty">${filter === 'working' ? 'Nothing is running.' : filter === 'needs' ? 'Nothing is waiting on you.' : 'No threads match.'}</div>`;
     document.getElementById('demo-needs').textContent = `Needs you (${THREADS.filter((t) => t.state === 'needs').length})`;
     mobileThreadsEl.innerHTML = THREADS.map((t) =>
       `<button type="button" class="chip ${t.id === activeThreadId ? 'on' : ''}" data-thread="${esc(t.id)}">${esc(t.title)}</button>`
     ).join('');
   }
+  const folded = new Set();
+  listEl.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-group]'); if (!g) return;
+    folded.has(g.dataset.group) ? folded.delete(g.dataset.group) : folded.add(g.dataset.group);
+    renderThreadLists();
+  });
   filterInput.addEventListener('input', renderThreadLists);
   document.getElementById('demo-seg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-f]'); if (!b) return;
@@ -1279,7 +1301,7 @@ Fixes #42</div>
     titleEl.textContent = t.title;
     pathEl.textContent = t.group;
     const changed = t.items.filter((i) => i.commit && !(typeof t.rewoundFrom === 'number' && t.items.indexOf(i) >= t.rewoundFrom)).length;
-    document.getElementById('demo-changes').textContent = `⑂ ${changed ? changed * 2 + 1 : 0} changes`;
+    document.getElementById('demo-changes').textContent = changed ? `⑂ main · ${changed * 2 + 1}` : '⑂ main';
     if (t.shared) {
       const avs = t.shared.avatars.map((a) => `<span class="av" style="background:${a.bg}">${esc(a.t)}</span>`).join('');
       peopleEl.innerHTML = `<span class="avs" title="${esc(t.shared.label)}">${avs}</span>`;
@@ -1342,7 +1364,7 @@ Fixes #42</div>
         <div class="agent-row"><i class="dot ${esc(ag.dot)}"></i><strong>${esc(who)}</strong> ${esc(item.role || '')}</div>
         <div class="reply">${reply}</div>
         ${lanes}
-        ${tools ? `<div class="tools">${tools}</div>` : ''}
+        ${tools ? `<div class="tools"><span class="tg-caret"><svg width="8" height="8" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5 3.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="tg-glyph${tools.includes('spin') ? ' run' : ''}"></i>${tools}</div>` : ''}
         ${mem}
         ${footer}
       </div>`;
