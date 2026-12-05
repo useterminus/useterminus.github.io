@@ -327,6 +327,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: cent
 footer .brand { font-size: 14px; color: var(--text-2); }
 footer .brand img { width: 20px; height: 20px; border-radius: 5px; }
 footer .sp { flex: 1; }
+footer a { color: var(--text-3); text-decoration: none; }
+footer a:hover { color: var(--text); text-decoration: underline; }
 
 
 /* ---- App demo, matching the app's current look ---- */
@@ -1045,6 +1047,7 @@ Fixes #42</div>
     <span class="footer-meta">Latest <a href="#changelog">0.1.103</a> · Dec 5</span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
+    <a href="privacy.html">Privacy and cookies</a>
     <span>Not affiliated with Anthropic, OpenAI or Google.</span>
   </div>
 </footer>
@@ -2161,7 +2164,7 @@ Fixes #42</div>
         <input class="if-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary" type="submit">Send request</button>
         <p class="if-status" role="status" aria-live="polite"></p>
-        <p class="fine">Your email is only used to send your invite.</p>
+        <p class="fine">Your email is only used to send your invite. <a href="privacy.html">Privacy</a></p>
       </form>
     </div>
   </div>

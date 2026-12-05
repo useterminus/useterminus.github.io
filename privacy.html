@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy and cookies · Terminus</title>
+<meta name="description" content="What Terminus and its website collect, where it goes, and what stays on your Mac. The website uses no cookies.">
+<meta name="theme-color" content="#111112">
+<link rel="icon" href="icon.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #111112; --bg-2: #18181a; --text: #ededf0; --text-2: #a6a6ae; --text-3: #83838c;
+  --line: rgba(255, 255, 255, .07); --line-strong: rgba(255, 255, 255, .12); --accent: #d4d6db;
+  --r-md: 10px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-2); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--text); font-weight: 600; text-decoration: none; }
+.brand img { width: 24px; height: 24px; border-radius: 6px; }
+header .sp { flex: 1; }
+header a.back { color: var(--text-2); font-size: 14px; text-decoration: none; }
+header a.back:hover { color: var(--text); }
+main { padding: 56px 0 40px; }
+h1 { color: var(--text); font-size: clamp(30px, 5vw, 40px); letter-spacing: -.025em; line-height: 1.15; }
+.updated { margin-top: 8px; font-size: 14px; color: var(--text-3); }
+.summary { margin-top: 28px; padding: 18px 20px; border-radius: var(--r-md); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.summary p + p, .summary ul { margin-top: 8px; }
+h2 { color: var(--text); font-size: 21px; letter-spacing: -.015em; margin-top: 44px; scroll-margin-top: 20px; }
+h3 { color: var(--text); font-size: 16px; margin-top: 24px; }
+p, ul { margin-top: 12px; }
+ul { padding-left: 20px; }
+li + li { margin-top: 6px; }
+strong { color: var(--text); font-weight: 600; }
+a { color: var(--accent); }
+code { font: 13.5px var(--mono); color: var(--text); background: var(--bg-2); padding: 1px 6px; border-radius: 5px; }
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 13px; color: var(--text-3); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="">Terminus</a>
+    <span class="sp"></span>
+    <a class="back" href="./">Back to the site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Privacy and cookies</h1>
+  <p class="updated">Last updated December 5, 2026</p>
+
+  <div class="summary">
+    <p><strong>The short version.</strong></p>
+    <ul>
+      <li>This website sets <strong>no cookies</strong>, stores nothing in your browser and loads nothing from other companies.</li>
+      <li>Your code, conversations and settings stay on your Mac. Terminus has no account system and no server of its own that receives them.</li>
+      <li>Terminus only sends something to us when you ask for an invite, send feedback, or turn on anonymous usage counts (off unless you turn it on).</li>
+      <li>The coding agents you connect (Claude Code, Codex, Gemini and others) talk to their own companies under those companies' terms.</li>
+    </ul>
+  </div>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>This website doesn't use cookies, browser storage, analytics, tracking pixels, ads or embedded content from other sites, so there's nothing to accept or turn off and no cookie banner.</p>
+  <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when you visit, to serve the page and keep it secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+  <p>The Terminus app keeps a few interface preferences (such as which sidebar groups are folded) in its own window's local storage on your Mac. They never leave your computer.</p>
+
+  <h2 id="invite">Requesting an invite</h2>
+  <p>The invite form sends what you type: your <strong>name</strong>, <strong>email</strong>, the coding agents you use, what you'd use Terminus for, and whether you have an Apple Silicon Mac. It's stored in a Google Sheet that only the Terminus team can open, through a Google Apps Script. Google processes it under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+  <p>We use it only to decide on and send your invite, and to email you about the beta. We don't sell it, share it or add you to a mailing list. Your beta code includes your name so we can tell codes apart and switch one off if it's shared.</p>
+
+  <h2 id="app">What the app sends, and when</h2>
+
+  <h3>Your agents</h3>
+  <p>When you send a message, Terminus passes it, with the context the agent needs (earlier turns, files you mention, project memory), to the agent you picked. That agent sends it to its own company: Anthropic for Claude Code, OpenAI for Codex, Google for Gemini and Antigravity, GitHub for Copilot, or the provider you set up (for example OpenRouter). Each handles it under its own terms and privacy policy, with your own account. Local models through Ollama stay on your Mac.</p>
+  <p>API keys you add in Settings → Connections are kept in the macOS Keychain.</p>
+
+  <h3>Shared chats</h3>
+  <p>When you share a chat, it syncs directly between your computer and your teammates', end-to-end encrypted. If a direct connection isn't possible, the encrypted traffic passes through iroh's public relay servers, which can't read it. Anyone with your invite link can join, so only send it to people you trust.</p>
+
+  <h3>Updates</h3>
+  <p>Terminus checks GitHub for new versions and downloads them from GitHub, which sees your IP address. Nothing about you or your projects is sent.</p>
+
+  <h3>Feedback and crash reports</h3>
+  <p>If you use <strong>Send feedback</strong>, we receive your message, the contact detail if you give one, and, only if you tick the box, diagnostics: the app and macOS versions, which agents are set up, and the last lines each agent printed (with keys and tokens removed). You can read exactly what's attached before sending. Crash reports are saved on your Mac and only sent when you choose to. Both go to the same Google Sheet as invite requests.</p>
+
+  <h3>Anonymous usage counts</h3>
+  <p>Off unless you turn it on in Settings. When on, once a day Terminus sends counts only: a random install ID, the app and macOS versions, how many days and turns it was used, and how often features were used. Never your code, messages, file names, project names or which custom agents you run.</p>
+
+  <h2 id="local">What stays on your Mac</h2>
+  <p>Your conversations, project memory, checkpoints, settings and search index are stored in Terminus's data folder on your Mac (<code>~/Library/Application Support/dev.terminus.app</code>). Deleting that folder, or a chat in the app, deletes them. We can't see or recover them.</p>
+
+  <h2 id="rights">Your choices</h2>
+  <ul>
+    <li>To see, correct or delete what we hold about you (an invite request, feedback, usage counts), reply to your invite email or use Send feedback in the app. We'll do it and confirm.</li>
+    <li>You can turn usage counts off at any time in Settings; nothing more is sent after that.</li>
+    <li>If you're in the EU or UK, you also have the right to complain to your data protection authority.</li>
+  </ul>
+
+  <h2 id="changes">Changes</h2>
+  <p>If this changes, we'll update this page and the date at the top. If a change affects what Terminus sends, the app will say so before it sends anything new.</p>
+</main>
+
+<footer>
+  <div class="wrap">Terminus · Beta · Not affiliated with Anthropic, OpenAI or Google.</div>
+</footer>
+</body>
+</html>
