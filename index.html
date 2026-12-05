@@ -5,7 +5,7 @@
 <meta name="copyright" content="© 2026 Terminus. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terminus: your coding agents, working from the same history</title>
-<meta name="description" content="A Mac app for Claude Code, Codex, Google Antigravity and local models. They share one conversation and one project memory, and teammates join from their own computers with their own subscriptions, so whoever picks up the work knows what happened and why.">
+<meta name="description" content="Native macOS IDE where Claude Code, Codex, Antigravity and local models work together in one shared thread — with /compare, /discuss, /review and /swarm, git-linked shared memory, instant per-turn file snapshots, and zero-server encrypted P2P sync.">
 <meta name="theme-color" content="#111112">
 <link rel="icon" href="icon.png">
 <style>
@@ -577,14 +577,14 @@ body.im-open { overflow: hidden; }
 <main>
   <div class="hero">
     <div class="wrap">
-      <span class="eyebrow"><b></b>Invite-only beta for macOS</span>
-      <h1>45+ coding agents. <span>One shared history.</span></h1>
-      <p class="lede">Claude Code, Codex, Google Antigravity and local models work in one conversation with one project memory. Your teammates join from their own Macs, on their own plans. Whoever picks up the work knows what happened, and why.</p>
+      <span class="eyebrow"><b></b>Invite-only beta for macOS · Zero cloud VMs</span>
+      <h1>Agents that work together. <span>Not siloed in branches.</span></h1>
+      <p class="lede">Switch from Claude Code to Codex or Gemini mid-task without starting over. Pit models against each other with <code>/compare</code>, <code>/discuss</code>, <code>/review</code> and <code>/swarm</code>, undo any edit with per-turn snapshots, and sync teammates over encrypted P2P — strictly native on macOS.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#beta" data-invite>Request an invite</a>
         <a class="btn" href="#context">See how it works</a>
       </div>
-      <p class="fine">macOS 13 or later · Apple Silicon</p>
+      <p class="fine">Native macOS 13+ (Apple Silicon) · Zero-server P2P · No cloud sandbox upsell</p>
     </div>
 
     <div class="shot" aria-label="Interactive Terminus app demo">
@@ -616,6 +616,7 @@ body.im-open { overflow: hidden; }
             <div class="slash" id="demo-slash" hidden>
               <button type="button" data-cmd="/swarm"><code>/swarm</code>Split it, work at once, then verify</button>
               <button type="button" data-cmd="/compare"><code>/compare</code>Every agent answers side by side</button>
+              <button type="button" data-cmd="/discuss"><code>/discuss</code>Agents debate, critique, and converge</button>
               <button type="button" data-cmd="/review"><code>/review</code>Another agent checks the last change</button>
               <button type="button" data-cmd="/issue"><code>/issue</code>Start from a GitHub issue</button>
               <button type="button" data-cmd="/test"><code>/test</code>Run the tests; one click asks for a fix</button>
@@ -659,9 +660,9 @@ body.im-open { overflow: hidden; }
 
   <section id="context">
     <div class="wrap">
-      <p class="kicker">01 / Context</p>
-      <h2>Nothing gets lost. <span>Not between agents, people, or months.</span></h2>
-      <p class="intro">Teams pass context around in notes and .md files, and most of it still goes missing: why something was done, what was tried and dropped. Terminus keeps the conversation itself, and gives every agent the part it needs.</p>
+      <p class="kicker">01 / Shared memory</p>
+      <h2>Git-linked shared memory. <span>Switch Claude to Codex without starting over.</span></h2>
+      <p class="intro">Most tools trap each agent inside its own thread or worktree. Terminus ties the conversation, commits, and project memory directly to your git history — so whichever model picks up the work knows what happened and why.</p>
       <div class="bento">
         <div class="card s4">
           <h3>Why is this line like this?</h3>
@@ -780,9 +781,9 @@ body.im-open { overflow: hidden; }
           <p>Your messages run on the agents signed in on your Mac and count against your plan, never a teammate's. No shared logins or keys.</p>
         </div>
         <div class="card s2">
-          <p class="big">P2P <small>encrypted</small></p>
-          <h3>Straight between computers</h3>
-          <p>No Terminus server, no account. Across offices and home networks, or between your own desk and laptop.</p>
+          <p class="big">P2P <small>no cloud VMs</small></p>
+          <h3>Zero-server encrypted sync</h3>
+          <p>No Terminus servers, no $50/mo+ cloud sandboxes, no accounts. Post-quantum P2P encryption (X25519 + ML-KEM-768) runs straight between Macs while your code stays on your machine.</p>
         </div>
         <div class="card s2">
           <p class="big">~2s <small>to catch up</small></p>
@@ -795,8 +796,9 @@ body.im-open { overflow: hidden; }
 
   <section id="several">
     <div class="wrap">
-      <p class="kicker">03 / Several agents</p>
-      <h2>Put several agents on one job. <span>Then have another check it.</span></h2>
+      <p class="kicker">03 / Cross-agent collaboration</p>
+      <h2>Agents working together. <span>Not isolated on separate branches.</span></h2>
+      <p class="intro">Pit models against each other or coordinate them on the same problem with <code>/compare</code>, <code>/discuss</code>, <code>/review</code> and <code>/swarm</code> — instead of managing disconnected junior devs in separate worktrees.</p>
       <div class="bento">
         <div class="card s3">
           <h3>Slash commands</h3>
@@ -804,10 +806,10 @@ body.im-open { overflow: hidden; }
           <div class="ui cmds" id="cmds-demo">
             <button type="button" class="cmd on" data-cmd="/swarm"><code>/swarm</code> <p>Split the task, work at once, verify, fix.</p></button>
             <button type="button" class="cmd" data-cmd="/compare"><code>/compare</code> <p>Every agent answers, side by side.</p></button>
+            <button type="button" class="cmd" data-cmd="/discuss"><code>/discuss</code> <p>Agents critique each other and converge.</p></button>
             <button type="button" class="cmd" data-cmd="/review"><code>/review</code> <p>A second agent checks the last change.</p></button>
             <button type="button" class="cmd" data-cmd="/test"><code>/test</code> <p>Run the tests; one click asks for a fix.</p></button>
             <button type="button" class="cmd" data-cmd="/issue"><code>/issue</code> <p>Start from a GitHub issue.</p></button>
-            <button type="button" class="cmd" data-cmd="/save"><code>/save</code> <p>Turn a prompt into your own /command.</p></button>
           </div>
           <div class="cmd-live" id="cmd-live">
             <code id="cmd-live-name">/swarm</code>
@@ -872,8 +874,8 @@ body.im-open { overflow: hidden; }
           </div>
         </div>
         <div class="card s3">
-          <h3>Rewind and review every turn</h3>
-          <p>Each turn is snapshotted before and after. Rewind puts files back exactly, without touching git. Review shows the diff file by file; revert any part or hand it to another agent.</p>
+          <h3>Per-turn snapshots, not git worktrees</h3>
+          <p>Lighter and faster than wrangling branches and worktrees every time an agent edits the wrong thing. Every turn is snapshotted before and after — one click rewinds files cleanly without touching git.</p>
           <div class="ui pane" id="turn-demo">
             <div class="pane-top">
               <div class="turn-tabs" id="turn-tabs">
@@ -894,6 +896,17 @@ body.im-open { overflow: hidden; }
             </div>
           </div>
         </div>
+      </div>
+      <div class="table-wrap">
+        <table class="compare" aria-label="Worktree managers and cloud sandboxes compared with Terminus">
+          <thead><tr><th></th><th>Worktree &amp; cloud sandbox tools</th><th>Terminus</th></tr></thead>
+          <tbody>
+            <tr><td>Agent teamwork</td><td>Isolated sessions per branch, like separate junior devs</td><td>Pit models together on one problem with <code>/compare</code>, <code>/discuss</code>, <code>/review</code> and <code>/swarm</code></td></tr>
+            <tr><td>Switching models</td><td>Context siloed per thread; Claude → Codex starts from scratch</td><td>Git-linked shared memory &amp; instant catch-up tied to commits</td></tr>
+            <tr><td>Undoing edits</td><td>Wrangle git worktrees, branches, and stashes</td><td>Lightweight per-turn file snapshots: 1-click Rewind without touching git</td></tr>
+            <tr><td>Sync &amp; hosting</td><td>$50/mo+ cloud microVMs or single-machine tabs</td><td>Strictly native macOS with zero-server, post-quantum P2P sync</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -1618,6 +1631,14 @@ Fixes #42</div>
           { dot: 'b', name: 'Antigravity', text: 'Seeded clock tests + idempotency header.' },
         ];
         pendingItem.tools = ['3 models responded', '1 shared recommendation'];
+      } else if (raw.startsWith('/discuss')) {
+        pendingItem.role = 'Round-table · summarized by Antigravity';
+        pendingItem.reply = 'Claude proposed Postgres idempotency keys, Codex pushed for a retry queue, and Antigravity synthesized one approach backed by existing billing constraints.';
+        pendingItem.lanes = [
+          { dot: 'c', name: 'Claude', text: 'Use unique idempotency_key in Postgres; zero new infra.' },
+          { dot: 'g', name: 'Codex', text: 'Pair it with a dead-letter sweep after 5 attempts.' },
+        ];
+        pendingItem.tools = ['3 turns exchanged', 'Consensus saved to /decision'];
       } else if (raw.startsWith('/review')) {
         pendingItem.role = 'Second-agent review';
         pendingItem.reply = 'Checked the diff against project memory (`money-in-cents`). Verified integer math and error bounds.';
@@ -2062,6 +2083,7 @@ Fixes #42</div>
     ['Go to', 'Questions', ['G', 'Q'], () => go('faq')],
     ['Try', '/swarm add CSV export with tests', [], () => tryCmd('/swarm add CSV export with tests')],
     ['Try', '/compare why is the retry test flaky?', [], () => tryCmd('/compare why is the retry test flaky?')],
+    ['Try', '/discuss Postgres idempotency vs queue workers', [], () => tryCmd('/discuss Postgres idempotency vs queue workers')],
     ['Try', '/review', [], () => tryCmd('/review')],
     ['Try', '/test', [], () => tryCmd('/test')],
     ['Try', '/issue 42', [], () => tryCmd('/issue 42')],
