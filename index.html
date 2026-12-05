@@ -952,10 +952,16 @@ Fixes #42</div>
       <h2>Shipped, not promised. <span>Every release so far went out this way.</span></h2>
       <p class="intro">Terminus updates itself from signed releases. These are the latest; each one went through a pull request and passing checks first.</p>
       <div class="log">
-        <details open><summary><span class="v">0.1.100</span><span class="d">Dec 4</span><span class="t">Set up agents from inside Terminus</span><span class="x">+</span></summary>
-          <ul><li>Terminus checks which coding agents are installed and signed in, and shows only the missing steps.</li><li>Each command runs in Terminus's own terminal: press Run or Enter.</li><li>Invites include the commands to connect Claude Code, Codex and Gemini.</li></ul></details>
-        <details><summary><span class="v">0.1.99</span><span class="d">Dec 4</span><span class="t">Beta admin in the sidebar</span><span class="x">+</span></summary>
-          <ul><li>Invites explain how to get past the macOS warning on first open.</li></ul></details>
+        <details open><summary><span class="v">0.1.103</span><span class="d">Dec 5</span><span class="t">Clearer dialogs</span><span class="x">+</span></summary>
+          <ul><li>Dialogs no longer show the conversation through their background.</li></ul></details>
+        <details><summary><span class="v">0.1.102</span><span class="d">Dec 5</span><span class="t">Post-quantum shared chats</span><span class="x">+</span></summary>
+          <ul><li>Shared chats use a post-quantum key exchange (X25519 + ML-KEM-768), so recorded traffic stays private against future quantum computers. Older copies still connect.</li><li>Updates carry a second, post-quantum signature (ML-DSA-65), checked before installing.</li><li>Esc closes Set up agents, Settings is wider, the shortcuts list scrolls, and the command palette ranks exact matches first.</li></ul></details>
+        <details><summary><span class="v">0.1.101</span><span class="d">Dec 5</span><span class="t">Undo and edit</span><span class="x">+</span></summary>
+          <ul><li>Take back your last message and edit it; its file changes are undone.</li><li>Project groups in the sidebar fold and show their 8 most recent threads.</li><li><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>↑</kbd> / <kbd>↓</kbd> jump between your messages.</li><li>Every Claude model your plan offers is in the model menu.</li><li>Settings → Connections lists the install steps and commands, with Copy.</li></ul></details>
+        <details><summary><span class="v">0.1.100</span><span class="d">Dec 4</span><span class="t">Set up agents from inside Terminus</span><span class="x">+</span></summary>
+          <ul><li>Terminus checks which coding agents are installed and signed in, and shows only the missing steps.</li><li>Each command runs in Terminus's own terminal: press Run or Enter.</li></ul></details>
+        <details><summary><span class="v">0.1.99</span><span class="d">Dec 4</span><span class="t">Install help</span><span class="x">+</span></summary>
+          <ul><li>Clear steps for getting past the macOS warning on first open.</li></ul></details>
         <details><summary><span class="v">0.1.98</span><span class="d">Dec 3</span><span class="t">A new drop screen</span><span class="x">+</span></summary>
           <ul><li>Dragging files in shows a fanned stack of what you're dropping, with a count.</li></ul></details>
         <details><summary><span class="v">0.1.96</span><span class="d">Dec 3</span><span class="t">Send to teammates on a protected branch</span><span class="x">+</span></summary>
@@ -1036,7 +1042,7 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="#changelog">0.1.100</a> · Dec 4</span>
+    <span class="footer-meta">Latest <a href="#changelog">0.1.103</a> · Dec 5</span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <span>Not affiliated with Anthropic, OpenAI or Google.</span>
