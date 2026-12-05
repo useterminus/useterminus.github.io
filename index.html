@@ -483,6 +483,9 @@ header .k-btn { margin-left: auto; } header .k-btn + .btn { margin-left: 0; }
 @media (max-width: 640px) { .log summary { grid-template-columns: 64px 1fr 16px; } .log .d { display: none; } .log ul { padding-left: 0; } }
 .faq summary { grid-template-columns: 1fr 20px; }
 .faq details > p { margin: 0 0 20px; max-width: 46em; color: var(--text-2); font-size: 14.5px; line-height: 1.65; }
+.faq details > p:has(+ p) { margin-bottom: 10px; }
+.faq code { font-family: var(--mono); font-size: 12.5px; color: var(--text); background: rgba(255, 255, 255, .07); border-radius: 4px; padding: 1px 6px; user-select: all; }
+.faq ol { margin: 0 0 20px; padding-left: 20px; max-width: 46em; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
 .footer-meta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
 .footer-meta a { text-decoration: none; color: var(--text-2); }
 .footer-meta a:hover { color: var(--text); }
@@ -949,7 +952,11 @@ Fixes #42</div>
       <h2>Shipped, not promised. <span>Every release so far went out this way.</span></h2>
       <p class="intro">Terminus updates itself from signed releases. These are the latest; each one went through a pull request and passing checks first.</p>
       <div class="log">
-        <details open><summary><span class="v">0.1.98</span><span class="d">Dec 3</span><span class="t">A new drop screen</span><span class="x">+</span></summary>
+        <details open><summary><span class="v">0.1.100</span><span class="d">Dec 4</span><span class="t">Set up agents from inside Terminus</span><span class="x">+</span></summary>
+          <ul><li>Terminus checks which coding agents are installed and signed in, and shows only the missing steps.</li><li>Each command runs in Terminus's own terminal: press Run or Enter.</li><li>Invites include the commands to connect Claude Code, Codex and Gemini.</li></ul></details>
+        <details><summary><span class="v">0.1.99</span><span class="d">Dec 4</span><span class="t">Beta admin in the sidebar</span><span class="x">+</span></summary>
+          <ul><li>Invites explain how to get past the macOS warning on first open.</li></ul></details>
+        <details><summary><span class="v">0.1.98</span><span class="d">Dec 3</span><span class="t">A new drop screen</span><span class="x">+</span></summary>
           <ul><li>Dragging files in shows a fanned stack of what you're dropping, with a count.</li></ul></details>
         <details><summary><span class="v">0.1.96</span><span class="d">Dec 3</span><span class="t">Send to teammates on a protected branch</span><span class="x">+</span></summary>
           <ul><li>When the branch is protected, sending your work to teammates opens a pull request instead of failing.</li></ul></details>
@@ -982,6 +989,21 @@ Fixes #42</div>
           <p>With local models, yes: Terminus runs them through Ollama on your Mac. Cloud agents need a connection, as usual.</p></details>
         <details><summary><span class="t">What does it cost?</span><span class="x">+</span></summary>
           <p>Nothing during the beta. You keep paying your agents' own plans, as you do today.</p></details>
+        <details id="install"><summary><span class="t">How do I install it?</span><span class="x">+</span></summary>
+          <ol>
+            <li>Open the DMG from your invite and drag Terminus to Applications.</li>
+            <li>Open Terminus. macOS says it can't check it for malware, because the beta isn't notarised by Apple yet. Click Done.</li>
+            <li>Open System Settings → Privacy &amp; Security, scroll down, and click Open Anyway next to Terminus. Then open it again.</li>
+            <li>Paste the code from your invite.</li>
+          </ol></details>
+        <details><summary><span class="t">macOS says it's malware and won't open it</span><span class="x">+</span></summary>
+          <p>The beta isn't notarised by Apple yet, so macOS warns about every copy. Use Open Anyway in System Settings → Privacy &amp; Security. If it says Terminus "is damaged", or there's no Open Anyway button, run this in Terminal, then open Terminus again:</p>
+          <p><code>xattr -dr com.apple.quarantine /Applications/Terminus.app</code></p></details>
+        <details><summary><span class="t">How do I connect Claude Code, Codex or Gemini?</span><span class="x">+</span></summary>
+          <p>Terminus checks what's installed and signed in, and shows the missing steps in Settings → Connections → Set up agents. Each command runs in Terminus's own terminal, so you only press Enter. To do it yourself in Terminal instead:</p>
+          <p>Claude Code: <code>curl -fsSL https://claude.ai/install.sh | bash</code>, then <code>claude</code> to sign in.</p>
+          <p>Codex: <code>brew install node</code> if you don't have Node 22 or later, then <code>npx -y @openai/codex login</code>.</p>
+          <p>Gemini: <code>npm install -g @google/gemini-cli</code>, then <code>gemini</code>, which asks for a Gemini API key.</p></details>
         <details><summary><span class="t">Windows or Linux?</span><span class="x">+</span></summary>
           <p>Not yet. Terminus is a Mac app: macOS 13 or later, on Apple Silicon.</p></details>
       </div>
@@ -1003,6 +1025,7 @@ Fixes #42</div>
         <div><span>macOS</span> <span>13 or later: Ventura, Sonoma, Sequoia or newer</span></div>
         <div><span>Mac</span> <span>Apple Silicon, any M-series chip</span></div>
         <div><span>An agent</span> <span>Any agent above, signed in with your own account, or Ollama for free local models</span></div>
+        <div><span>Installing</span> <span>Four steps, including getting past the macOS warning: <a href="#install" data-open-install>see how</a></span></div>
         <div><span>Your data</span> <span>Threads and memory stay on your Mac. Chats you share go directly to your teammates, encrypted</span></div>
       </div>
     </div>
@@ -1013,7 +1036,7 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="#changelog">0.1.98</a> · Dec 3</span>
+    <span class="footer-meta">Latest <a href="#changelog">0.1.100</a> · Dec 4</span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <span>Not affiliated with Anthropic, OpenAI or Google.</span>
@@ -2105,6 +2128,13 @@ Fixes #42</div>
   setTimeout(showVisible, 60);
   addEventListener('hashchange', () => setTimeout(showVisible, 50));
   onScroll();
+})();
+</script>
+<script>
+(() => {
+  const openInstall = () => { const d = document.getElementById('install'); if (d) d.open = true; };
+  document.querySelectorAll('[data-open-install]').forEach((a) => a.addEventListener('click', openInstall));
+  if (location.hash === '#install') openInstall();
 })();
 </script>
 <div class="invite-modal" id="invite-modal" hidden>
