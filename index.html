@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 Terminus. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terminus: your coding agents, working from the same history</title>
-<meta name="description" content="Native macOS IDE where Claude Code, Codex, Antigravity and local models work together in one shared thread — with /compare, /discuss, /review and /swarm, git-linked shared memory, instant per-turn file snapshots, and zero-server encrypted P2P sync.">
+<title>Terminus: one workspace for every coding agent, with shared memory</title>
+<meta name="description" content="A macOS workspace where Claude Code, Codex, Antigravity and local models work on the same repo together: git-linked shared memory, per-turn file snapshots and multi-agent slash commands. Invite-only beta for Apple Silicon.">
 <meta name="theme-color" content="#111112">
+<link rel="canonical" href="https://useterminus.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://useterminus.github.io/">
+<meta property="og:title" content="Terminus: one workspace for every coding agent">
+<meta property="og:description" content="Claude Code, Codex, Antigravity and local models on the same repo, with shared memory, snapshots and rewind. Invite-only beta for macOS.">
+<meta property="og:image" content="https://useterminus.github.io/icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="icon.png">
 <style>
 :root {
@@ -22,7 +29,8 @@
   --line-strong: rgba(255, 255, 255, .12);
   --accent: #d4d6db;
   --on-accent: #141416;
-  --coral: #ee9a4f;
+  --coral: #d4d4d8;
+  --silver: linear-gradient(180deg, #f4f4f5 0%, #c8c8cd 100%);
   --blue: #7aa7ff;
   --green: #6cc08a;
   --yellow: #e9c46a;
@@ -51,8 +59,10 @@ code, .mono { font-family: var(--mono); }
 header { position: sticky; top: 0; z-index: 20; background: rgba(17, 17, 18, .82); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; font-size: 15px; }
-.brand img { width: 24px; height: 24px; border-radius: 6px; }
-header nav { display: flex; gap: 26px; font-size: 14px; color: var(--text-2); }
+.brand img { width: 26px; height: 26px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-strong); }
+.hero-logo { display: block; width: 88px; height: 88px; margin: 0 auto 28px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px -16px rgba(0, 0, 0, .9); }
+@media (max-width: 600px) { .hero-logo { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 22px; } }
+header nav { display: flex; gap: 24px; font-size: 14px; color: var(--text-2); white-space: nowrap; }
 header nav a { text-decoration: none; transition: color .15s var(--ease); }
 header nav a:hover { color: var(--text); }
 header .btn { margin-left: auto; }
@@ -60,8 +70,8 @@ header .btn { margin-left: auto; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: 500 14px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .15s var(--ease), border-color .15s var(--ease); white-space: nowrap; }
 .btn:hover { border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .03); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: #fff; border-color: #fff; }
+.btn-primary { background: var(--silver); border-color: #d4d4d8; color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-primary:hover { background: linear-gradient(180deg, #ffffff 0%, #d6d6da 100%); border-color: #e4e4e7; }
 .btn-sm { height: 34px; padding: 0 14px; font-size: 13.5px; }
 .btn:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 .fine { font-size: 13px; color: var(--text-3); }
@@ -73,8 +83,8 @@ header .btn { margin-left: auto; }
   mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 25%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 25%, transparent 75%); }
 .hero > * { position: relative; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg-2); font-size: 13px; color: var(--text-2); }
-.eyebrow b { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(110, 231, 168, .15); }
-.hero h1 { margin: 26px auto 0; max-width: 12em; font-family: var(--display); font-size: clamp(40px, 6.4vw, 74px); line-height: 1.03; letter-spacing: -.032em; font-weight: 650; }
+.eyebrow b { width: 6px; height: 6px; border-radius: 50%; background: var(--silver); }
+.hero h1 { margin: 26px auto 0; max-width: 15em; font-family: var(--display); font-size: clamp(40px, 6.4vw, 74px); line-height: 1.03; letter-spacing: -.032em; font-weight: 650; }
 .hero h1 span { color: var(--text-3); }
 .hero .lede { margin: 24px auto 0; max-width: 37em; font-size: 18px; line-height: 1.6; color: var(--text-2); }
 .hero .cta { margin-top: 34px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
@@ -115,7 +125,7 @@ header .btn { margin-left: auto; }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 11.5px; color: var(--text-2); white-space: nowrap; background: transparent; }
 button.chip { cursor: pointer; transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease); }
 button.chip:hover { color: var(--text); border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .04); }
-button.chip.on { color: var(--text); border-color: rgba(238, 154, 79, .5); background: rgba(238, 154, 79, .12); }
+button.chip.on { color: var(--text); border-color: rgba(212, 212, 216, .5); background: rgba(212, 212, 216, .12); }
 .chip.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .feed { flex: 1; overflow-y: auto; padding: 20px 26px 14px; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth; }
 .feed::-webkit-scrollbar { width: 8px; }
@@ -131,7 +141,7 @@ button.chip.on { color: var(--text); border-color: rgba(238, 154, 79, .5); backg
 .tools span { font-family: var(--mono); font-size: 11px; color: var(--text-2); background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; }
 .tools span.add { color: var(--green); }
 .tools span.spin::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--coral); animation: pulse 1s var(--ease) infinite; vertical-align: 1px; }
-.notice { display: flex; gap: 8px; align-items: baseline; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(238, 154, 79, .25); background: rgba(238, 154, 79, .06); color: #ffcfbf; font-size: 12.5px; animation: rise-in .22s var(--ease); }
+.notice { display: flex; gap: 8px; align-items: baseline; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(212, 212, 216, .25); background: rgba(212, 212, 216, .06); color: #ffcfbf; font-size: 12.5px; animation: rise-in .22s var(--ease); }
 .notice b { font-weight: 600; color: var(--coral); flex: none; }
 .notice.good { border-color: rgba(110, 231, 168, .25); background: rgba(110, 231, 168, .06); color: #ccf7df; }
 .notice.good b { color: var(--green); }
@@ -140,7 +150,7 @@ button.chip.on { color: var(--text); border-color: rgba(238, 154, 79, .5); backg
 .footer-line .sp { flex: 1; }
 .mini { border: 1px solid var(--line); border-radius: 5px; background: transparent; padding: 2px 8px; color: var(--text-2); font-size: 11.5px; cursor: pointer; transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease); }
 .mini:hover { border-color: rgba(255,255,255,.26); color: var(--text); background: rgba(255,255,255,.04); }
-.mini.on { border-color: var(--coral); color: var(--text); background: rgba(238, 154, 79, .1); }
+.mini.on { border-color: var(--coral); color: var(--text); background: rgba(212, 212, 216, .1); }
 .mini-diff { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; font-family: var(--mono); font-size: 11.5px; animation: rise-in .18s var(--ease); }
 .mini-diff .dh { padding: 5px 10px; border-bottom: 1px solid var(--line); color: var(--text-3); display: flex; justify-content: space-between; font-size: 11px; }
 .mini-diff pre { margin: 0; padding: 7px 10px; line-height: 1.7; overflow-x: auto; }
@@ -189,7 +199,7 @@ button.chip.on { color: var(--text); border-color: rgba(238, 154, 79, .5); backg
 
 /* Sections */
 section { padding: 120px 0 0; }
-.kicker { font-family: var(--mono); font-size: 12px; color: var(--coral); letter-spacing: .02em; }
+.kicker { font-family: var(--mono); font-size: 12px; color: var(--text-3); letter-spacing: .02em; }
 h2 { margin-top: 14px; max-width: 17em; font-family: var(--display); font-size: clamp(30px, 4vw, 46px); line-height: 1.07; letter-spacing: -.028em; font-weight: 650; }
 h2 span { color: var(--text-3); }
 .intro { margin-top: 18px; max-width: 40em; font-size: 17px; color: var(--text-2); }
@@ -214,7 +224,7 @@ h2 span { color: var(--text-3); }
 .code .line-btn { cursor: pointer; transition: background .12s var(--ease); }
 .code .line-btn:hover { background: rgba(255, 255, 255, .04); }
 .code i { display: inline-block; font-style: normal; width: 38px; text-align: right; padding-right: 14px; color: var(--text-3); }
-.code .hl { background: rgba(238, 154, 79, .11); box-shadow: inset 2px 0 0 var(--coral); }
+.code .hl { background: rgba(212, 212, 216, .11); box-shadow: inset 2px 0 0 var(--coral); }
 .code .k { color: #c4a7ff; } .code .s { color: var(--green); } .code .f { color: var(--blue); }
 .code .del { color: var(--red); } .code .add { color: var(--green); }
 .why { border-top: 1px solid var(--line); padding: 14px; display: grid; gap: 9px; }
@@ -228,7 +238,7 @@ h2 span { color: var(--text-3); }
 .list { display: grid; gap: 8px; }
 .li-btn { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); font-size: 12.5px; color: var(--text-2); cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); }
 .li-btn:hover { border-color: rgba(255,255,255,.2); }
-.li-btn.on { border-color: rgba(238, 154, 79, .45); background: var(--bg-2); }
+.li-btn.on { border-color: rgba(212, 212, 216, .45); background: var(--bg-2); }
 .li-head { display: flex; gap: 10px; align-items: baseline; width: 100%; }
 .li-head code { color: var(--text); font-size: 11.5px; flex: none; }
 .li-head .n { margin-left: auto; color: var(--text-3); font-size: 11px; flex: none; }
@@ -278,7 +288,7 @@ h2 span { color: var(--text-3); }
 .cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .cmd { padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); text-align: left; cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); }
 .cmd:hover { border-color: rgba(255,255,255,.22); }
-.cmd.on { border-color: rgba(238, 154, 79, .5); background: var(--bg-2); }
+.cmd.on { border-color: rgba(212, 212, 216, .5); background: var(--bg-2); }
 .cmd code { font-size: 13px; color: var(--text); }
 .cmd p { margin-top: 4px; font-size: 12.5px; color: var(--text-2); }
 .cmd-live { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-2); flex-wrap: wrap; }
@@ -298,7 +308,7 @@ h2 span { color: var(--text-3); }
 .rule-input { flex: 1; min-width: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); padding: 7px 10px; font-family: var(--mono); font-size: 12px; color: var(--text); }
 .rule-badge { font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
 .rule-badge.yes { color: var(--green); border-color: rgba(110,231,168,.35); background: rgba(110,231,168,.08); }
-.rule-badge.ask { color: var(--coral); border-color: rgba(238,154,79,.35); background: rgba(238,154,79,.08); }
+.rule-badge.ask { color: var(--coral); border-color: rgba(212,212,216,.35); background: rgba(212,212,216,.08); }
 .rules { display: grid; gap: 6px; font-size: 12.5px; }
 .rule { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text-2); overflow: hidden; text-align: left; cursor: pointer; transition: border-color .15s var(--ease); }
 .rule:hover, .rule.on { border-color: rgba(255,255,255,.24); }
@@ -393,7 +403,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .footer-line .mini { border: 0; padding: 2px 4px; font-size: 12px; color: var(--text-2); background: none; }
 .footer-line .mini:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
 .footer-line .mini.on { color: var(--coral); background: none; }
-.notice { border-radius: 10px; border: 1px solid rgba(238, 154, 79, .35); background: rgba(238, 154, 79, .07); color: var(--text-2); }
+.notice { border-radius: 10px; border: 1px solid rgba(212, 212, 216, .35); background: rgba(212, 212, 216, .07); color: var(--text-2); }
 .notice b { color: var(--text); }
 .notice.good { border-color: var(--line-strong); background: var(--bg-2); color: var(--text-2); }
 .notice.good b { color: var(--text); }
@@ -440,7 +450,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
 .wf-msg { padding: 12px 14px; font: 12px/1.7 var(--mono); color: var(--text-2); white-space: pre-wrap; }
 .wf-msg strong { color: var(--text); font-weight: 500; }
-.banner-demo { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid rgba(238, 154, 79, .35); border-radius: 10px; background: rgba(238, 154, 79, .07); font-size: 12.5px; color: var(--text-2); }
+.banner-demo { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid rgba(212, 212, 216, .35); border-radius: 10px; background: rgba(212, 212, 216, .07); font-size: 12.5px; color: var(--text-2); }
 .banner-demo b { color: var(--text); font-weight: 600; }
 .banner-demo.done { border-color: var(--line-strong); background: var(--bg-2); }
 #wf-test .test-card { margin-top: 2px; }
@@ -562,12 +572,11 @@ body.im-open { overflow: hidden; }
     <a class="brand" href="./"><img src="icon.png" alt="">Terminus</a>
     <nav>
       <a href="#context">Context</a>
-      <a href="#team">Teams</a>
       <a href="#several">Several agents</a>
       <a href="#control">Control</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#plans">Your plans</a>
       <a href="#changelog">Changelog</a>
+      <a href="#faq">Docs</a>
+      <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
     </nav>
     <button class="k-btn" type="button" id="pal-open" aria-label="Open the command menu">Jump to <kbd>⌘</kbd><kbd>K</kbd></button>
     <a class="btn btn-sm" href="#beta" data-invite>Request an invite</a>
@@ -577,14 +586,15 @@ body.im-open { overflow: hidden; }
 <main>
   <div class="hero">
     <div class="wrap">
-      <span class="eyebrow"><b></b>Invite-only beta for macOS · Zero cloud VMs</span>
-      <h1>Agents that work together. <span>Not siloed in branches.</span></h1>
-      <p class="lede">Switch from Claude Code to Codex or Gemini mid-task without starting over. Pit models against each other with <code>/compare</code>, <code>/discuss</code>, <code>/review</code> and <code>/swarm</code>, undo any edit with per-turn snapshots, and sync teammates over encrypted P2P — strictly native on macOS.</p>
+      <img class="hero-logo" src="icon.png" alt="Terminus" width="88" height="88">
+      <span class="eyebrow"><b></b>Invite-only beta · macOS 13+ · Apple Silicon</span>
+      <h1>One workspace. Every coding agent. <span>Shared memory.</span></h1>
+      <p class="lede">Run Claude Code, Codex and local models together on the same repo, with shared context tied to your git history, a file snapshot on every turn, and slash commands like <code>/compare</code>, <code>/discuss</code>, <code>/review</code> and <code>/swarm</code> for several agents at once.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#beta" data-invite>Request an invite</a>
         <a class="btn" href="#context">See how it works</a>
       </div>
-      <p class="fine">Native macOS 13+ (Apple Silicon) · Zero-server P2P · No cloud sandbox upsell</p>
+      <p class="fine mono" style="font-size:12px">v0.1.103 · updates itself from signed releases · your own agent subscriptions</p>
     </div>
 
     <div class="shot" aria-label="Interactive Terminus app demo">
@@ -983,7 +993,9 @@ Fixes #42</div>
       <h2>Shipped, not promised. <span>Every release so far went out this way.</span></h2>
       <p class="intro">Terminus updates itself from signed releases. These are the latest; each one went through a pull request and passing checks first.</p>
       <div class="log">
-        <details open><summary><span class="v">0.1.103</span><span class="d">Dec 5</span><span class="t">Clearer dialogs</span><span class="x">+</span></summary>
+        <details open><summary><span class="v">0.1.104</span><span class="d">Dec 5</span><span class="t">Copyright and terms</span><span class="x">+</span></summary>
+          <ul><li>The About window and Settings show the copyright; the site has terms of use.</li></ul></details>
+        <details><summary><span class="v">0.1.103</span><span class="d">Dec 5</span><span class="t">Clearer dialogs</span><span class="x">+</span></summary>
           <ul><li>Dialogs no longer show the conversation through their background.</li></ul></details>
         <details><summary><span class="v">0.1.102</span><span class="d">Dec 5</span><span class="t">Post-quantum shared chats</span><span class="x">+</span></summary>
           <ul><li>Shared chats use a post-quantum key exchange (X25519 + ML-KEM-768), so recorded traffic stays private against future quantum computers. Older copies still connect.</li><li>Updates carry a second, post-quantum signature (ML-DSA-65), checked before installing.</li><li>Esc closes Set up agents, Settings is wider, the shortcuts list scrolls, and the command palette ranks exact matches first.</li></ul></details>
@@ -1041,6 +1053,12 @@ Fixes #42</div>
           <p>Claude Code: <code>curl -fsSL https://claude.ai/install.sh | bash</code>, then <code>claude</code> to sign in.</p>
           <p>Codex: <code>brew install node</code> if you don't have Node 22 or later, then <code>npx -y @openai/codex login</code>.</p>
           <p>Gemini: <code>npm install -g @google/gemini-cli</code>, then <code>gemini</code>, which asks for a Gemini API key.</p></details>
+        <details><summary><span class="t">How do updates work?</span><span class="x">+</span></summary>
+          <p>Terminus checks for new versions and shows an Update pill in its header. Click it, or use Settings → Updates → Install and restart. Every update is signed twice (Ed25519 and ML-DSA-65), and Terminus refuses one that isn't.</p></details>
+        <details><summary><span class="t">How do I get help or report a bug?</span><span class="x">+</span></summary>
+          <p>Use Help → Send Feedback in the app. You can attach diagnostics (versions and the agents' last lines, with keys removed) and read them before sending. You can also reply to your invite email.</p></details>
+        <details><summary><span class="t">How do I uninstall it?</span><span class="x">+</span></summary>
+          <p>Quit Terminus and move it from Applications to the Trash. To remove your chats, memory and settings too, delete <code>~/Library/Application Support/dev.terminus.app</code>. API keys you added are in Keychain Access under "Terminus".</p></details>
         <details><summary><span class="t">Windows or Linux?</span><span class="x">+</span></summary>
           <p>Not yet. Terminus is a Mac app: macOS 13 or later, on Apple Silicon.</p></details>
       </div>
@@ -1055,7 +1073,7 @@ Fixes #42</div>
         <p class="intro">Invite-only while we open it up a few people at a time. You get a personal code and the download link; after that it updates itself.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#beta" data-invite>Request an invite</a>
-          <span class="fine">We'll email you if you're in.</span>
+          <span class="fine">We'll email you if you're in. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
         </div>
       </div>
       <div class="req">
@@ -1073,9 +1091,11 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="#changelog">0.1.103</a> · Dec 5</span>
+    <span class="footer-meta">Latest <a href="#changelog">0.1.104</a> · Dec 5</span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
+    <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
+    <a href="terms.html">Terms</a>
     <a href="privacy.html">Privacy and cookies</a>
     <span>Not affiliated with Anthropic, OpenAI or Google.</span>
     <span class="copy">© 2026 Terminus. All rights reserved. The Terminus name, logo, app, and this site's design and text may not be copied or reused without permission.</span>
@@ -2211,7 +2231,7 @@ Fixes #42</div>
         <input class="if-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary" type="submit">Send request</button>
         <p class="if-status" role="status" aria-live="polite"></p>
-        <p class="fine">Your email is only used to send your invite. <a href="privacy.html">Privacy</a></p>
+        <p class="fine">Your email is only used to send your invite. By asking, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a> policy.</p>
       </form>
     </div>
   </div>
