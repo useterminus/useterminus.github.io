@@ -491,7 +491,7 @@ header .k-btn { margin-left: auto; } header .k-btn + .btn { margin-left: 0; }
 .pal .foot { display: flex; gap: 14px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--text-3); }
 .pal .foot span { display: inline-flex; align-items: center; gap: 6px; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: #18181b; font-size: 13px; color: var(--text); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .8); animation: pop .14s var(--ease); }
-/* Changelog */
+/* Lists (the FAQ) */
 .log { margin-top: 40px; border-top: 1px solid var(--line); }
 .log details { border-bottom: 1px solid var(--line); }
 .log summary { display: grid; grid-template-columns: 92px 84px 1fr 20px; gap: 16px; align-items: baseline; padding: 18px 2px; cursor: pointer; list-style: none; }
@@ -590,7 +590,6 @@ body.im-open { overflow: hidden; }
       <a href="#context">Context</a>
       <a href="#several">Several agents</a>
       <a href="#control">Control</a>
-      <a href="#changelog">Changelog</a>
       <a href="#faq">Docs</a>
       <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
     </nav>
@@ -611,7 +610,7 @@ body.im-open { overflow: hidden; }
         <a class="btn" href="#context">See how it works</a>
       </div>
       <p class="have-invite"><a href="#have-invite" data-have-invite>Already have an invite? Download Terminus</a></p>
-      <p class="fine mono" style="font-size:12px">v0.1.104 · updates itself from signed releases · your own agent subscriptions</p>
+      <p class="fine mono" style="font-size:12px">v<span data-version>0.1.105</span> · updates itself from signed releases · your own agent subscriptions</p>
     </div>
 
     <div class="shot" aria-label="Interactive Terminus app demo">
@@ -1004,43 +1003,9 @@ Fixes #42</div>
     </div>
   </section>
 
-  <section id="changelog">
-    <div class="wrap">
-      <p class="kicker">07 / Changelog</p>
-      <h2>Shipped, not promised. <span>Every release so far went out this way.</span></h2>
-      <p class="intro">Terminus updates itself from signed releases. These are the latest; each one went through a pull request and passing checks first.</p>
-      <div class="log">
-        <details open><summary><span class="v">0.1.104</span><span class="d">Dec 5</span><span class="t">Copyright and terms</span><span class="x">+</span></summary>
-          <ul><li>The About window and Settings show the copyright; the site has terms of use.</li></ul></details>
-        <details><summary><span class="v">0.1.103</span><span class="d">Dec 5</span><span class="t">Clearer dialogs</span><span class="x">+</span></summary>
-          <ul><li>Dialogs no longer show the conversation through their background.</li></ul></details>
-        <details><summary><span class="v">0.1.102</span><span class="d">Dec 5</span><span class="t">Post-quantum shared chats</span><span class="x">+</span></summary>
-          <ul><li>Shared chats use a post-quantum key exchange (X25519 + ML-KEM-768), so recorded traffic stays private against future quantum computers. Older copies still connect.</li><li>Updates carry a second, post-quantum signature (ML-DSA-65), checked before installing.</li><li>Esc closes Set up agents, Settings is wider, the shortcuts list scrolls, and the command palette ranks exact matches first.</li></ul></details>
-        <details><summary><span class="v">0.1.101</span><span class="d">Dec 5</span><span class="t">Undo and edit</span><span class="x">+</span></summary>
-          <ul><li>Take back your last message and edit it; its file changes are undone.</li><li>Project groups in the sidebar fold and show their 8 most recent threads.</li><li><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>↑</kbd> / <kbd>↓</kbd> jump between your messages.</li><li>Every Claude model your plan offers is in the model menu.</li><li>Settings → Connections lists the install steps and commands, with Copy.</li></ul></details>
-        <details><summary><span class="v">0.1.100</span><span class="d">Dec 4</span><span class="t">Set up agents from inside Terminus</span><span class="x">+</span></summary>
-          <ul><li>Terminus checks which coding agents are installed and signed in, and shows only the missing steps.</li><li>Each command runs in Terminus's own terminal: press Run or Enter.</li></ul></details>
-        <details><summary><span class="v">0.1.99</span><span class="d">Dec 4</span><span class="t">Install help</span><span class="x">+</span></summary>
-          <ul><li>Clear steps for getting past the macOS warning on first open.</li></ul></details>
-        <details><summary><span class="v">0.1.98</span><span class="d">Dec 3</span><span class="t">A new drop screen</span><span class="x">+</span></summary>
-          <ul><li>Dragging files in shows a fanned stack of what you're dropping, with a count.</li></ul></details>
-        <details><summary><span class="v">0.1.96</span><span class="d">Dec 3</span><span class="t">Send to teammates on a protected branch</span><span class="x">+</span></summary>
-          <ul><li>When the branch is protected, sending your work to teammates opens a pull request instead of failing.</li></ul></details>
-        <details><summary><span class="v">0.1.94</span><span class="d">Dec 3</span><span class="t">Find in files, mentions and the terminal</span><span class="x">+</span></summary>
-          <ul><li>Find in files stops a search as soon as a newer one starts.</li><li>Mentions of files with spaces or accents in their names stay whole.</li><li><kbd>⌘</kbd> <kbd>L</kbd> in the terminal keeps long lines whole.</li></ul></details>
-        <details><summary><span class="v">0.1.93</span><span class="d">Dec 3</span><span class="t">Uses the newest Claude Code on your Mac</span><span class="x">+</span></summary>
-          <ul><li>With several copies installed (Homebrew, the installer, npm, the Claude app), Terminus picks the newest.</li><li>If Claude reports it's too old for a model, Terminus restarts it once, so an update takes effect.</li></ul></details>
-        <details><summary><span class="v">0.1.92</span><span class="d">Dec 3</span><span class="t">A lost Claude session starts afresh</span><span class="x">+</span></summary>
-          <ul><li>When Claude Code no longer has a session's transcript, Terminus restarts it and carries on. The catch-up is already in the message, so nothing is lost.</li></ul></details>
-        <details><summary><span class="v">0.1.91</span><span class="d">Dec 3</span><span class="t">Issues, tests and your own commands</span><span class="x">+</span></summary>
-          <ul><li><code>/issue 42</code> puts a GitHub issue into the message box; the pull request says "Fixes #42".</li><li><code>/test</code> finds and runs the project's tests; one click asks the agent to fix what failed.</li><li><code>/note</code> and <code>/decision</code> save to the memory every agent reads.</li><li><code>/save name: prompt</code> makes your own <code>/name</code> command.</li></ul></details>
-      </div>
-    </div>
-  </section>
-
   <section id="faq">
     <div class="wrap">
-      <p class="kicker">08 / Questions</p>
+      <p class="kicker">07 / Questions</p>
       <h2>The short answers. <span>Ask us if yours isn't here.</span></h2>
       <div class="log faq">
         <details><summary><span class="t">Do I need API keys?</span><span class="x">+</span></summary>
@@ -1109,7 +1074,7 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="#changelog">0.1.104</a> · Dec 5</span>
+    <span class="footer-meta">Latest <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener"><span data-version>0.1.105</span></a> · <span data-date>Dec 6</span> · <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener">Release notes</a></span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
@@ -2117,7 +2082,6 @@ Fixes #42</div>
     ['Go to', 'Control: god mode and rewind', ['G', 'O'], () => go('control')],
     ['Go to', 'Workflow: issue to pull request', ['G', 'W'], () => go('workflow')],
     ['Go to', 'Your plans', ['G', 'P'], () => go('plans')],
-    ['Go to', 'Changelog', ['G', 'L'], () => go('changelog')],
     ['Go to', 'Questions', ['G', 'Q'], () => go('faq')],
     ['Try', '/swarm add CSV export with tests', [], () => tryCmd('/swarm add CSV export with tests')],
     ['Try', '/compare why is the retry test flaky?', [], () => tryCmd('/compare why is the retry test flaky?')],
@@ -2163,7 +2127,7 @@ Fixes #42</div>
 
   // "?" shows every shortcut.
   const keysBack = document.createElement('div'); keysBack.className = 'pal-back sheet'; keysBack.hidden = true;
-  const rows = [['⌘ K', 'Open the menu'], ['G then C', 'Context'], ['G then T', 'Teams'], ['G then S', 'Several agents'], ['G then O', 'Control'], ['G then W', 'Workflow'], ['G then P', 'Your plans'], ['G then L', 'Changelog'], ['G then Q', 'Questions'], ['I', 'Request an invite'], ['T', 'Back to the top'], ['?', 'This list']];
+  const rows = [['⌘ K', 'Open the menu'], ['G then C', 'Context'], ['G then T', 'Teams'], ['G then S', 'Several agents'], ['G then O', 'Control'], ['G then W', 'Workflow'], ['G then P', 'Your plans'], ['G then Q', 'Questions'], ['I', 'Request an invite'], ['T', 'Back to the top'], ['?', 'This list']];
   keysBack.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" tabindex="-1"><ul>' + rows.map(([k, l]) => `<li><span class="grp">${k.split(' ').map((x) => x === 'then' ? ' then ' : `<kbd>${x}</kbd>`).join('')}</span><span style="margin-left:56px">${l}</span></li>`).join('') + '</ul><div class="foot"><span><kbd>esc</kbd> close</span></div></div>';
   document.body.appendChild(keysBack);
   keysBack.querySelectorAll('.grp').forEach((g) => { g.style.width = '110px'; g.style.textTransform = 'none'; });
@@ -2183,7 +2147,7 @@ Fixes #42</div>
     if (k === 'g') { gAt = Date.now(); return; }
     if (Date.now() - gAt < 900) {
       gAt = 0;
-      const to = { c: 'context', t: 'team', s: 'several', o: 'control', w: 'workflow', p: 'plans', l: 'changelog', q: 'faq' }[k];
+      const to = { c: 'context', t: 'team', s: 'several', o: 'control', w: 'workflow', p: 'plans', q: 'faq' }[k];
       if (to) { e.preventDefault(); go(to); }
       return;
     }
