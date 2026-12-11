@@ -774,7 +774,7 @@ body.im-open { overflow: hidden; }
       <div class="bento">
         <div class="card s4">
           <h3>Work in the same thread, live</h3>
-          <p>Everyone sees every turn as it happens. Teammates' turns carry their name, and nobody approves anyone else's permissions.</p>
+          <p>Everyone sees every turn as it happens. Teammates' turns carry their name, the names bar shows who's online, working or typing, and each Mac answers the permission requests of the agents running on it.</p>
           <div class="ui pane share-ui" id="share-demo">
             <div class="pane-top"><b>Checkout redesign</b> <span class="r chip live" id="share-live-chip">Shared · 2 online</span></div>
             <div class="share-feed" id="share-feed">
@@ -802,9 +802,10 @@ body.im-open { overflow: hidden; }
           </div>
         </div>
         <div class="card s2">
-          <p class="big">Own plan <small>per person</small></p>
-          <h3>Nobody shares a bill</h3>
-          <p>Your messages run on the agents signed in on your Mac and count against your plan, never a teammate's. No shared logins or keys.</p>
+          <p class="big">Own plan <small>by default</small></p>
+          <h3>Share AI, when you allow it</h3>
+          <p>Your messages run on your own agents and plan. With Share AI, a teammate can ask to use one of your API keys or local models: you press Allow, can stop any time, and the key never leaves your Mac.</p>
+          <p class="fine">Lending a Claude, ChatGPT (Codex) or Antigravity plan breaks those companies' terms, which allow one person per account, and they can suspend it. Lend API keys and local models to your own team instead.</p>
         </div>
         <div class="card s2">
           <p class="big">P2P <small>no cloud VMs</small></p>
@@ -981,7 +982,7 @@ Fixes #42</div>
     <div class="wrap">
       <p class="kicker">06 / Your plans</p>
       <h2>Your subscriptions. <span>Used the way each company allows.</span></h2>
-      <p class="intro">Terminus never sees or stores your sign-in. Each agent signs in through its maker's own app on your computer. In a shared chat, each person's agents use that person's own plan.</p>
+      <p class="intro">Terminus never sees or stores your sign-in. Each agent signs in through its maker's own app on your computer. In a shared chat, each person's agents use that person's own plan, unless they lend one through Share AI (see the note below).</p>
       <div class="bento">
         <div class="card s2 plan-card">
           <h3><i class="dot c"></i>Claude</h3>
@@ -999,7 +1000,8 @@ Fixes #42</div>
           <p class="fine">Gemini CLI needs a Gemini API key: Google ended personal sign-in for it in June 2026.</p>
         </div>
       </div>
-      <p class="fine" style="margin-top:20px">Based on each company's published terms as of November 2026. Terminus isn't affiliated with or endorsed by Anthropic, OpenAI or Google. 19 agents are built in and 26 more come from the ACP registry; the project memory also works inside Claude Code, Codex, Cursor and VS Code.</p>
+      <p class="fine" style="margin-top:20px"><strong>Share AI:</strong> Anthropic, OpenAI and Google's Antigravity forbid letting anyone else use your plan, so lending one through Share AI can get that account suspended. Their API keys may be used by your own team, and local models have no such limits. Whoever lends is responsible for following their provider's terms.</p>
+      <p class="fine">Based on each company's published terms as of December 2026. Terminus isn't affiliated with or endorsed by Anthropic, OpenAI or Google. 19 agents are built in and 26 more come from the ACP registry; the project memory also works inside Claude Code, Codex, Cursor and VS Code.</p>
     </div>
   </section>
 
@@ -1031,10 +1033,13 @@ Fixes #42</div>
           <p>The beta isn't notarised by Apple yet, so macOS warns about every copy. Use Open Anyway in System Settings → Privacy &amp; Security. If it says Terminus "is damaged", or there's no Open Anyway button, run this in Terminal, then open Terminus again:</p>
           <p><code>xattr -dr com.apple.quarantine /Applications/Terminus.app</code></p></details>
         <details><summary><span class="t">How do I connect Claude Code, Codex or Gemini?</span><span class="x">+</span></summary>
-          <p>Terminus checks what's installed and signed in, and shows the missing steps in Settings → Connections → Set up agents. Each command runs in Terminus's own terminal, so you only press Enter. To do it yourself in Terminal instead:</p>
+          <p>On first launch Terminus lists every agent, with the ones already on your Mac at the top, so you can connect whichever you have. Later, Settings → Connections → Set up agents shows what's installed, what's signed in and the missing steps. Each command runs in Terminus's own terminal, so you only press Enter. To do it yourself in Terminal instead:</p>
           <p>Claude Code: <code>curl -fsSL https://claude.ai/install.sh | bash</code>, then <code>claude</code> to sign in.</p>
           <p>Codex: <code>brew install node</code> if you don't have Node 22 or later, then <code>npx -y @openai/codex login</code>.</p>
           <p>Gemini: <code>npm install -g @google/gemini-cli</code>, then <code>gemini</code>, which asks for a Gemini API key.</p></details>
+        <details><summary><span class="t">Can a teammate use my agents or API key?</span><span class="x">+</span></summary>
+          <p>Yes, in a shared chat, through Share AI in the names bar. They pick one of your connected agents or models and press Request, and nothing is shared until you press Allow. With an API key or a local model, their requests go through your Mac and the key never leaves it. With a plan, their messages run in your agent on your Mac; you see each one and answer every permission request, even with god mode on. You can stop either at any time.</p>
+          <p>Before you lend a plan: Claude, ChatGPT (Codex) and Antigravity plans are for one person, and their terms forbid letting anyone else use them, so the provider can suspend your account. API keys and local models are fine to lend to your own team. What your teammate sends goes through your account, so you can read it.</p></details>
         <details><summary><span class="t">How do updates work?</span><span class="x">+</span></summary>
           <p>Terminus checks for new versions and shows an Update pill in its header. Click it, or use Settings → Updates → Install and restart. Every update is signed twice (Ed25519 and ML-DSA-65), and Terminus refuses one that isn't.</p></details>
         <details><summary><span class="t">How do I get help or report a bug?</span><span class="x">+</span></summary>
