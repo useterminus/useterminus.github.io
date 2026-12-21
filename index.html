@@ -610,7 +610,7 @@ body.im-open { overflow: hidden; }
         <a class="btn" href="#context">See how it works</a>
       </div>
       <p class="have-invite"><a href="#have-invite" data-have-invite>Already have an invite? Download Terminus</a></p>
-      <p class="fine mono" style="font-size:12px">v<span data-version>0.1.126</span> · updates itself from signed releases · your own agent subscriptions</p>
+      <p class="fine mono" style="font-size:12px">v<span data-version>0.1.127</span> · updates itself from signed releases · your own agent subscriptions</p>
     </div>
 
     <div class="shot" aria-label="Interactive Terminus app demo">
@@ -750,6 +750,16 @@ body.im-open { overflow: hidden; }
               <div class="li-detail" hidden>Built-in MCP tool called read-only by the agent: returns turn 1's quote ("the processor rejects floats") before touching order.totalCents.</div>
             </button>
           </div>
+        </div>
+        <div class="card s3">
+          <h3>Undo it once, and no agent does it again</h3>
+          <p>Rewind an agent's change, then say what you want instead. Terminus saves that as a lesson in shared memory, so Claude, Codex and Gemini all know not to repeat it. Asking the same thing again doesn't count as a lesson.</p>
+          <p class="fine">Example: "Do not add new functions to calc.py unless asked; it stays small on purpose."</p>
+        </div>
+        <div class="card s3">
+          <h3>Nothing an agent skipped gets lost</h3>
+          <p>When an agent says it didn't run the tests or left something for later, Terminus keeps it as a loose end. Every agent in the chat is told until one finishes it, even after you switch agents. Dismiss any that don't need doing.</p>
+          <p class="fine">Example: "◌ Claude left loose ends: tests not run; type hints skipped."</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -1079,7 +1089,7 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener"><span data-version>0.1.126</span></a> · <span data-date>Dec 21</span> · <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener">Release notes</a></span>
+    <span class="footer-meta">Latest <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener"><span data-version>0.1.127</span></a> · <span data-date>Dec 21</span> · <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener">Release notes</a></span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
