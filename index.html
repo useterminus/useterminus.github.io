@@ -610,7 +610,7 @@ body.im-open { overflow: hidden; }
         <a class="btn" href="#context">See how it works</a>
       </div>
       <p class="have-invite"><a href="#have-invite" data-have-invite>Already have an invite? Download Terminus</a></p>
-      <p class="fine mono" style="font-size:12px">v<span data-version>0.1.129</span> · updates itself from signed releases · your own agent subscriptions</p>
+      <p class="fine mono" style="font-size:12px">v<span data-version>0.1.130</span> · updates itself from signed releases · your own agent subscriptions</p>
     </div>
 
     <div class="shot" aria-label="Interactive Terminus app demo">
@@ -760,6 +760,16 @@ body.im-open { overflow: hidden; }
           <h3>Nothing an agent skipped gets lost</h3>
           <p>When an agent says it didn't run the tests or left something for later, Terminus keeps it as a loose end. Every agent in the chat is told until one finishes it, even after you switch agents. Dismiss any that don't need doing.</p>
           <p class="fine">Example: "◌ Claude left loose ends: tests not run; type hints skipped."</p>
+        </div>
+        <div class="card s3">
+          <h3>Read the changes that need you</h3>
+          <p>After a turn that changes files, Terminus compares each change with what you asked for. It points out the few you should read yourself: work you didn't ask for, a removed check, anything touching auth, data or money. The rest is marked routine.</p>
+          <p class="fine">Example: "◉ 1 of 9 changes need your eyes: auth.py:41, removes the token check."</p>
+        </div>
+        <div class="card s3">
+          <h3>Same function, not just same file</h3>
+          <p>When you and a teammate, or two of your agents, work in the same file, Terminus only warns if you're in the same function, and names it. Edits to different parts of one file go through quietly.</p>
+          <p class="fine">Example: "Sam is also changing parse_config in src/config.rs right now."</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -1089,7 +1099,7 @@ Fixes #42</div>
   <div class="wrap">
     <span class="brand"><img src="icon.png" alt="">Terminus</span>
     <span>Beta</span>
-    <span class="footer-meta">Latest <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener"><span data-version>0.1.129</span></a> · <span data-date>Dec 21</span> · <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener">Release notes</a></span>
+    <span class="footer-meta">Latest <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener"><span data-version>0.1.130</span></a> · <span data-date>Dec 23</span> · <a href="https://github.com/akshng/terminus-releases/releases" rel="noopener">Release notes</a></span>
     <span class="sp"></span>
     <button class="k-btn" type="button" id="keys-open" style="margin:0">Shortcuts <kbd>?</kbd></button>
     <a href="https://github.com/akshng/terminus-releases" rel="noopener">GitHub</a>
